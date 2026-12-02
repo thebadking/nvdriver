@@ -34,9 +34,13 @@ const VF_MMU_INVALIDATE_PDB: u32 = 0xb8_0000 + 0x30a0;
 const VF_MMU_INVALIDATE_UPDB: u32 = 0xb8_0000 + 0x30a4;
 const VF_MMU_INVALIDATE: u32 = 0xb8_0000 + 0x30b0;
 
-/// Kernel-side video memory: 512 MiB at the top of the client heap.
-pub(crate) const INTERNAL_BYTES: u64 = 512 << 20;
-const INTERNAL_PAGES: usize = (INTERNAL_BYTES >> 12) as usize;
+/// Upper bound on the kernel-side FB band (page tables, GR globals, instance blocks).
+/// Stock puts this in the FB region's `rsvdSize` (`bInternalHeap`); a fixed 512 MiB carve
+/// out of the client heap under-reported cuMemGetInfo free by ~0.40 GiB on 3090 Ti
+/// (FreeToken moe_cache 4934 vs stock 5122).
+const INTERNAL_MAX: u64 = 128 << 20;
+/// Floor when GSP's rsvdSize is missing or tiny — still far below the old 512 MiB carve.
+const INTERNAL_MIN: u64 = 32 << 20;
 
 /// `SPLIT_VAS_SERVER_RM_MANAGED_VA_START` / `_SIZE`: GSP-RM's range in a kernel-managed VA space.
 pub(crate) const SPLIT_VAS_START: u64 = 0x1_0000_0000;
@@ -62,6 +66,8 @@ pub(crate) struct Ga10xMem {
     pub client_last: u64,
     pub int_floor: u64,
     pub int_top: u64,
+    /// Page count of `[int_floor, int_top)`.
+    int_pages: usize,
     map: *mut u64,
     pub int_used: u64,
     pub int_peak: u64,
@@ -82,14 +88,34 @@ impl Ga10xMem {
         self.info = info;
         self.bar1_phys = bar1_phys;
         self.bar1_size = bar1_size;
-        let heap = info.heap_limit - info.heap_base + 1;
-        if heap < 2 * INTERNAL_BYTES {
+        let heap = info.heap_limit.saturating_sub(info.heap_base).saturating_add(1);
+        if heap < 2 * INTERNAL_MIN {
             return Err(ENOSPC);
         }
-        self.int_top = (info.heap_limit + 1) & !0x1f_ffff;
-        self.int_floor = self.int_top - INTERNAL_BYTES;
-        self.client_last = self.int_floor - 1;
-        let p = crate::ga10x_gsp::alloc_zeroed(INTERNAL_PAGES / 8).cast::<u64>();
+        // Prefer GSP's bInternalHeap band [heap_limit+1, region_limit] ([S] memmgrRegionSetupCommon).
+        // Only carve from the client heap when that band is missing or below INTERNAL_MIN.
+        let region_end = info.region_limit.saturating_add(1);
+        let client_end = info.heap_limit.saturating_add(1);
+        let rsvd_band = region_end.saturating_sub(client_end);
+        if info.heap_rsvd >= INTERNAL_MIN && rsvd_band >= INTERNAL_MIN && region_end > client_end {
+            self.client_last = info.heap_limit;
+            self.int_floor = client_end;
+            self.int_top = client_end + rsvd_band.min(INTERNAL_MAX);
+        } else {
+            let carve = INTERNAL_MIN;
+            self.int_top = client_end & !0x1f_ffff;
+            if self.int_top < info.heap_base + 2 * carve {
+                return Err(ENOSPC);
+            }
+            self.int_floor = self.int_top - carve;
+            self.client_last = self.int_floor - 1;
+        }
+        let bytes = self.int_top.saturating_sub(self.int_floor);
+        if bytes < INTERNAL_MIN || (bytes >> 12) > (INTERNAL_MAX >> 12) {
+            return Err(ENOSPC);
+        }
+        self.int_pages = (bytes >> 12) as usize;
+        let p = crate::ga10x_gsp::alloc_zeroed(self.int_pages.div_ceil(8)).cast::<u64>();
         if p.is_null() {
             return Err(ENOMEM);
         }
@@ -183,7 +209,7 @@ impl Ga10xMem {
         let floor_page = (self.int_floor >> 12) as usize;
         let r = (step - floor_page % step) % step;
         let mut i = r;
-        while i + n <= INTERNAL_PAGES {
+        while i + n <= self.int_pages {
             match (i..i + n).find(|&k| self.bit(k)) {
                 None => {
                     self.set_bits(i, n, true);

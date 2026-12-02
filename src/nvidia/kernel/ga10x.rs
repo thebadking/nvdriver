@@ -296,6 +296,14 @@ impl Ga10xGpu {
         );
         ga10x_gsp::note(
             self.pci,
+            b"static info: region limit, rsvdSize (bInternalHeap)\0",
+            s.region_limit,
+            s.heap_rsvd,
+            0,
+            0,
+        );
+        ga10x_gsp::note(
+            self.pci,
             b"static info: internal client, device, subdevice, engineCaps[0]\0",
             u64::from(s.client),
             u64::from(s.device),
@@ -413,9 +421,10 @@ impl Ga10xGpu {
             self.mem.client_last,
             self.mem.int_floor,
             self.mem.int_top,
-            0,
+            self.mem.info.heap_rsvd,
         );
         self.mem.bar1_identity()?;
+        self.force_pcie_gen4();
         self.sys.open(self.pci)?;
         self.gr_buffer_info()?;
         self.device_info()?;
@@ -424,6 +433,40 @@ impl Ga10xGpu {
             ga10x_gsp::error(self.pci, b"events off (error)\0", e as u64, 0, 0, 0);
         }
         Ok(())
+    }
+
+    /// Program XVE target link speed to Gen4 and retrain. Idle links on this board
+    /// still report Gen1 until the first bulk transfer (Dynamic Link Speed); under
+    /// load they climb to Gen4×8. Also clear ClockPM Enable (LnkCtl bit 8) so the
+    /// endpoint does not advertise CLKREQ-based clock power management.
+    #[inline(never)]
+    fn force_pcie_gen4(&self) {
+        // NV_XVE_LINK_CONTROL_STATUS / _2 (BAR0 mirrors of PCIe Link Control).
+        const LCS: u32 = 0x0008_8088;
+        const LCS2: u32 = 0x0008_80a8;
+        const RETRAIN: u32 = 1 << 5;
+        const CLOCK_PM_EN: u32 = 1 << 8;
+        let before = self.mem.regs.rd(LCS);
+        let cur2 = self.mem.regs.rd(LCS2);
+        self.mem.regs.wr(LCS2, (cur2 & !0xf) | 4); // Target Link Speed = Gen4
+        let cur1 = self.mem.regs.rd(LCS);
+        self.mem.regs.wr(LCS, (cur1 & !CLOCK_PM_EN) | RETRAIN);
+        let mut after = before;
+        for _ in 0..50 {
+            ga10x_gsp::sleep_us(100);
+            after = self.mem.regs.rd(LCS);
+            if ((after >> 16) & 0xf) >= 4 {
+                break;
+            }
+        }
+        ga10x_gsp::note(
+            self.pci,
+            b"pcie: force Gen4 (speed before, after, width, LCS2)\0",
+            u64::from((before >> 16) & 0xf),
+            u64::from((after >> 16) & 0xf),
+            u64::from((after >> 20) & 0x3f),
+            u64::from(self.mem.regs.rd(LCS2) & 0xf),
+        );
     }
 
     /// Everything goes: the kernel-side objects, the events, the memory, then GSP-RM itself.
@@ -571,8 +614,13 @@ fn publish_facts(gpu_id: u32) {
     // the GPU is looked up and read under the lock: its removal (`end`) frees it under the same lock
     unsafe { nv_rs_rmapi_node_lock() };
     if let Some(g) = get(gpu_id) {
-        let (base, last, uuid) = (g.mem.info.heap_base, g.mem.client_last, g.mem.info.uuid);
-        unsafe { crate::rmapi_node::ga10x_facts(gpu_id, base, last, uuid) };
+        let (base, last, uuid, fb) = (
+            g.mem.info.heap_base,
+            g.mem.client_last,
+            g.mem.info.uuid,
+            g.mem.info.fb_length,
+        );
+        unsafe { crate::rmapi_node::ga10x_facts(gpu_id, base, last, uuid, fb) };
     }
     unsafe { nv_rs_rmapi_node_unlock() };
 }

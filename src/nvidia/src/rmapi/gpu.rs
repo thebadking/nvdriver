@@ -2474,6 +2474,10 @@ pub struct GpuFacts {
     /// The framebuffer range the physical memory allocator manages, once the memory
     /// manager's heap exists (`rmapi::memory`); `None` leaves video memory unavailable.
     pub video: Option<VideoRegion>,
+    /// Full FB length from GSP static info (GA10x); 0 when unknown. Preferred over the
+    /// video+512MiB usable estimate for `FB_GET_INFO_V2` RAM_SIZE so cuMemGetInfo total
+    /// matches silicon (~24 GiB on 3090 Ti) rather than aligned int_top.
+    pub fb_bytes: u64,
     /// PCI BAR bases and sizes from probe (`0x20801803`).
     pub bars: Option<PciBars>,
     /// GV100 GPC/TPC floorsweeping masks read at attach (`0x2080122a`, `0x2080122b`, `0x20803801`).
@@ -2661,6 +2665,7 @@ impl GpuFacts {
             swept: false,
             ce: CeState::NotLoaded,
             video: None,
+            fb_bytes: 0,
             bars: None,
             gr_fs: None,
             ecc_enabled: false,
@@ -2884,8 +2889,17 @@ pub fn pci_bar_info(bars: &PciBars, params: &mut [u8]) -> NvStatus {
     status::OK
 }
 
-/// 0x20800110 `NV2080_CTRL_CMD_GPU_GET_NAME_STRING` (`_nv057825rm` [A], 132 bytes).
+/// 0x20800110 `NV2080_CTRL_CMD_GPU_GET_NAME_STRING` (`_nv057825rm` [A]).
+///
+/// Param block is **132 bytes** on 580.178.04 and **68 bytes** on R620 / 610+ NVML
+/// (`r620_resized_control`). Both layouts are `flags:u32` at +0 and a name buffer at +4
+/// (ASCII when `flags==0`, UTF-16LE when `flags==1`). Never index a fixed `[4..132]` —
+/// 610 `nvidia-smi` panics the kernel that way.
 pub fn gpu_name_string(gpu: &GpuFacts, params: &mut [u8]) -> NvStatus {
+    // flags + at least one name byte (ASCII) or two (UTF-16).
+    if params.len() < 6 {
+        return status::INVALID_ARGUMENT;
+    }
     let flags = get(params, 0);
     let name: &[u8] = match gpu.pci_device_id >> 16 {
         0x1db5 => b"Tesla V100-SXM2-32GB",
@@ -2895,6 +2909,8 @@ pub fn gpu_name_string(gpu: &GpuFacts, params: &mut [u8]) -> NvStatus {
         0x1db8 => b"Tesla V100-SXM3-32GB",
         0x1d81 => b"NVIDIA TITAN V",
         0x1dba => b"Quadro GV100",
+        0x2203 => b"NVIDIA GeForce RTX 3090 Ti",
+        0x2204 | 0x2206 | 0x2208 => b"NVIDIA GeForce RTX 3090",
         _ => {
             let arch = (gpu.boot0 >> 20) & 0x1ff;
             match arch {
@@ -2913,18 +2929,24 @@ pub fn gpu_name_string(gpu: &GpuFacts, params: &mut [u8]) -> NvStatus {
             }
         }
     };
-    for byte in &mut params[4..132] {
+    for byte in &mut params[4..] {
         *byte = core::hint::black_box(0);
     }
+    let room = params.len() - 4;
     match flags {
         0 => {
             for (index, &byte) in name.iter().enumerate() {
+                if index >= room {
+                    break;
+                }
                 params[4 + index] = byte;
             }
             status::OK
         }
         1 => {
-            for (index, &byte) in name.iter().enumerate() {
+            // UTF-16LE: two bytes per input ASCII code unit; truncate to fit.
+            let max_chars = room / 2;
+            for (index, &byte) in name.iter().enumerate().take(max_chars) {
                 params[4 + 2 * index] = byte;
                 params[4 + 2 * index + 1] = 0;
             }
@@ -3078,7 +3100,7 @@ pub fn bus_info_v1(gpu_id: u32, params: &[u8], nested: &mut [u8]) -> NvStatus {
 
 /// 0x20801303 `NV2080_CTRL_CMD_FB_GET_INFO_V2` (`_nv057667rm`, 1028 bytes).
 pub fn fb_info_v2(bars: &PciBars, allocated_vram_bytes: u64, params: &mut [u8]) -> NvStatus {
-    fb_info_v2_with_usable(bars, 0, allocated_vram_bytes, params)
+    fb_info_v2_with_heap(bars, 0, 0, allocated_vram_bytes, params)
 }
 
 /// 0x20801303 `NV2080_CTRL_CMD_FB_GET_INFO_V2` with explicit hardware-detected VRAM size
@@ -3086,6 +3108,20 @@ pub fn fb_info_v2(bars: &PciBars, allocated_vram_bytes: u64, params: &mut [u8]) 
 pub fn fb_info_v2_with_usable(
     bars: &PciBars,
     usable_vram_bytes: u64,
+    allocated_vram_bytes: u64,
+    params: &mut [u8],
+) -> NvStatus {
+    fb_info_v2_with_heap(bars, usable_vram_bytes, 0, allocated_vram_bytes, params)
+}
+
+/// Same as [`fb_info_v2_with_usable`], with an explicit client-heap size for split-RM.
+///
+/// When `client_heap_bytes` is at least 1 MiB (GA10x user heap `[heap_base, client_last]`),
+/// HEAP_SIZE / HEAP_FREE use that range instead of the GV100 `RAM - 0x44780 KiB` fallback.
+pub fn fb_info_v2_with_heap(
+    bars: &PciBars,
+    usable_vram_bytes: u64,
+    client_heap_bytes: u64,
     allocated_vram_bytes: u64,
     params: &mut [u8],
 ) -> NvStatus {
@@ -3100,7 +3136,11 @@ pub fn fb_info_v2_with_usable(
     } else {
         0x200_0000 // 32 GiB in KiB
     };
-    let heap_kib = ram_kib.saturating_sub(0x4_4780);
+    let heap_kib = if client_heap_bytes >= (1u64 << 20) {
+        (client_heap_bytes >> 10) as u32
+    } else {
+        ram_kib.saturating_sub(0x4_4780)
+    };
     let free_kib = heap_kib.saturating_sub((allocated_vram_bytes >> 10) as u32);
     let bar1_kib = if bars.bar1_size >= (1u64 << 20) {
         (bars.bar1_size >> 10) as u32
@@ -5611,11 +5651,23 @@ impl<const N: usize, A: RmAlloc> Objects for Bound<'_, N, A> {
             ),
             CMD_FB_INFO_V2 => match &gpu.bars {
                 Some(bars) => {
-                    let usable_vram = gpu
-                        .video
-                        .map_or(0, |v| v.last.saturating_add(1).saturating_add(0x2000_0000));
+                    let (video_usable, client_heap) = match gpu.video {
+                        Some(v) => (
+                            v.last.saturating_add(1).saturating_add(0x2000_0000),
+                            v.last.saturating_add(1).saturating_sub(v.base),
+                        ),
+                        None => (0, 0),
+                    };
+                    // Prefer GSP FB length when present (exact silicon size).
+                    let usable_vram = if gpu.fb_bytes >= (1u64 << 30) {
+                        gpu.fb_bytes
+                    } else {
+                        video_usable
+                    };
                     match self.classes.memory.video_allocated_bytes(entry.gpu_id) {
-                        Ok(used) => fb_info_v2_with_usable(bars, usable_vram, used, params),
+                        Ok(used) => {
+                            fb_info_v2_with_heap(bars, usable_vram, client_heap, used, params)
+                        }
                         Err(st) => st,
                     }
                 }

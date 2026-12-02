@@ -1152,7 +1152,12 @@ pub struct StaticInfo {
     pub uuid: Option<[u8; 16]>,
     /// The client heap: the largest region that is not protected, less its reserved part.
     pub heap_base: u64,
+    /// Inclusive last byte of the client (PMA) heap: `region_limit - heap_rsvd`.
     pub heap_limit: u64,
+    /// Inclusive last byte of the FB region that supplied the heap (before rsvdSize).
+    pub region_limit: u64,
+    /// `FB_REGION_DESCRIPTOR.rsvdSize`: top bytes of the region that become bInternalHeap.
+    pub heap_rsvd: u64,
 }
 
 fn hex_digit(c: u8) -> Option<u8> {
@@ -1225,6 +1230,9 @@ pub fn parse_static_info(b: &[u8]) -> Result<StaticInfo> {
         if len > reserved && len - reserved > best {
             best = len - reserved;
             s.heap_base = base;
+            s.region_limit = limit;
+            s.heap_rsvd = reserved;
+            // Client heap ends where the internal-heap band begins ([S] memmgrRegionSetupCommon).
             s.heap_limit = limit - reserved;
         }
     }

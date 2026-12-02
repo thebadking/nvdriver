@@ -366,8 +366,11 @@ def build_plan(config: Config, facts: HostFacts) -> Plan:
     steps.append(_mount("host pseudo-terminals", "/dev/pts", os.path.join(stage_dev, "pts"),
                         None, ["bind"]))
     steps.append(_mkdir(os.path.join(stage_dev, "shm")))
-    steps.append(_mount("private, writable /dev/shm", "tmpfs", os.path.join(stage_dev, "shm"),
-                        "tmpfs", ["nosuid", "nodev"], "mode=1777"))
+    # Default tmpfs size is ~50% RAM; MoE expert banks (--shared-expert-banks) need most of
+    # host RAM in /dev/shm and SIGBUS when the private mount is smaller than the banks.
+    steps.append(_mount("private, writable /dev/shm (90% RAM for expert banks)", "tmpfs",
+                        os.path.join(stage_dev, "shm"),
+                        "tmpfs", ["nosuid", "nodev"], "mode=1777,size=90%"))
 
     ctl = check_source(config.ctl_node, "control node", required=True)
     steps.extend(_bind_node(stage_dev, "nvidiactl", config.ctl_node, ctl, "Rust control node"))

@@ -208,6 +208,24 @@ int nv_rs_pci_open(struct pci_dev *pdev, struct nv_rs_pci **out)
     p->pdev = pci_dev_get(pdev);
     error = pci_enable_device_mem(pdev);
     if (error) goto fail_reference;
+    /* Gen4×8 MoE H2D: MaxReadReq 512 B leaves throughput on the table; stock
+     * and our V100 path use 4096 B (see reports/perf-optimization-log.md R1-06). */
+    {
+        int rr = pcie_set_readrq(pdev, 4096);
+        if (rr && rr != -EINVAL)
+            dev_info(&pdev->dev, "pcie_set_readrq(4096) returned %d\n", rr);
+    }
+    /* Clear PCI_EXP_LNKCTL_CLKREQ_EN (ClockPM). Leaving it set lets the endpoint
+     * request clock power management; with Dynamic Link Speed this board still
+     * idles at Gen1, but ClockPM+ is not what stock leaves enabled under CUDA. */
+    {
+        u16 lnkctl = 0;
+        if (pcie_capability_read_word(pdev, PCI_EXP_LNKCTL, &lnkctl) == 0 &&
+            (lnkctl & PCI_EXP_LNKCTL_CLKREQ_EN)) {
+            lnkctl &= ~PCI_EXP_LNKCTL_CLKREQ_EN;
+            (void)pcie_capability_write_word(pdev, PCI_EXP_LNKCTL, lnkctl);
+        }
+    }
     error = pci_request_region(pdev, 0, "nvidia_rs");
     if (error) goto fail_enable;
     p->length = pci_resource_len(pdev, 0);

@@ -1779,6 +1779,37 @@ fn nvml_complete_parity_controls() {
         256 * 1024
     );
 
+    // 4c. Split-RM client heap: HEAP_SIZE/FREE from client_heap_bytes, not RAM-0x44780.
+    let mut fb_ga = [0u8; 1028];
+    fb_ga[0..4].copy_from_slice(&3u32.to_le_bytes());
+    fb_ga[4..8].copy_from_slice(&0x8u32.to_le_bytes()); // RAM
+    fb_ga[12..16].copy_from_slice(&0x9u32.to_le_bytes()); // HEAP_SIZE
+    fb_ga[20..24].copy_from_slice(&0x16u32.to_le_bytes()); // HEAP_FREE
+    let client_heap = 23u64 << 30;
+    let allocated = 1u64 << 30;
+    assert_eq!(
+        fb_info_v2_with_heap(
+            &bars,
+            24u64 << 30,
+            client_heap,
+            allocated,
+            &mut fb_ga,
+        ),
+        status::OK
+    );
+    assert_eq!(
+        u32::from_le_bytes(fb_ga[8..12].try_into().unwrap()),
+        24 * 1024 * 1024
+    );
+    assert_eq!(
+        u32::from_le_bytes(fb_ga[16..20].try_into().unwrap()),
+        (client_heap >> 10) as u32
+    );
+    assert_eq!(
+        u32::from_le_bytes(fb_ga[24..28].try_into().unwrap()),
+        ((client_heap - allocated) >> 10) as u32
+    );
+
     // 5. Thermal thresholds (0x20808546), policy (0x2080852a), memory channel (0x2080853a/3b)
     let mut tev = [0u8; 24];
     tev[0] = 0x16; // GPU Shutdown Temp = 90 C
@@ -2996,6 +3027,16 @@ fn wave6_live_fbpa_ecc_controls_and_truthful_telemetry() {
     assert_eq!(&s[..5], b"GA10x");
     assert_eq!(gpu_short_name_string(0x1920_00a1, &mut s), status::OK);
     assert_eq!(&s[..5], b"AD10x");
+
+    // 6. GET_NAME_STRING must accept R620/610's 68-byte params (was a slice OOB panic).
+    let ga102 = GpuFacts::new(0x1720_00a1, 0x2203_10de, 0, 0xa1);
+    let mut name68 = [0u8; 68];
+    name68[0] = 1; // UTF-16
+    assert_eq!(gpu_name_string(&ga102, &mut name68), status::OK);
+    assert_eq!(&name68[4..6], &[b'N', 0]);
+    let mut name132 = [0u8; 132];
+    assert_eq!(gpu_name_string(&ga102, &mut name132), status::OK);
+    assert!(std::str::from_utf8(&name132[4..30]).unwrap().starts_with("NVIDIA GeForce RTX 3090"));
 }
 
 #[test]

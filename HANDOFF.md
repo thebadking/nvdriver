@@ -4,7 +4,29 @@ Written 2026-11-23 UTC for an agent taking over; updated **2026-11-24 07:00 UTC*
 of every step, is preserved unchanged as `reports/HANDOFF-history-through-2026-11-20.md`. This
 file is the current entry point; go to the history file for detail on any item.
 
-## 0. Latest status (2026-12-01 19:46 UTC)
+## 0. Latest status (2026-12-02 ~07:18 UTC, host `rog`)
+
+- **Short-decode residual ~CLOSED (−0.8% vs stock):** ClockPM Enable cleared (`PCI_EXP_LNKCTL_CLKREQ_EN`) live + `power/control=on`; n=8: short decode **76.52** (stock 77.11), short prefill **37.73**, long prefill **2068**, long decode **90.86** (+13.3%). Patched into `pci_adapter.c` + `ga10x::force_pcie_gen4` (not yet reinstalled). Idle still Gen1 (Dynamic Link Speed); under load Gen4×8. MTP accept variance remains (max 87.57). Stock short baseline is only n=2.
+- **moe_cache CLOSED (5156).** FB free + MaxReadReq 4096 LIVE.
+
+
+## 0a. Previous status (2026-12-02 ~01:47 UTC, host `rog`)
+
+- **moe_cache gap CLOSED (5156 ≥ stock 5122):** Root cause — hardcoded 512 MiB kernel carve on top of GSP client heap, while stock uses FB-region `rsvdSize` as `bInternalHeap` only. This 3090 Ti GSP reports `rsvdSize=0` → `INTERNAL_MIN=32 MiB` fallback. free-before **23.33 GiB** (stock 23.26). Post-fix n=8: long decode **88.81** (+10.8% vs stock); short decode mean **73.45** (noisy; ~4% behind stock 77.11) — next residual.
+- **PCIe Gen4×8 under load; MaxReadReq 4096 LIVE.**
+- **FB_GET_INFO_V2 free stuck ~30 MiB — FIXED & LIVE.**
+
+## 0a. Previous status (2026-12-02 ~01:36 UTC, host `rog`)
+
+- **PCIe Gen4×8 — YES under load; MaxReadReq 4096 LIVE; short-decode gap ~1.2%:** Idle `LnkSta` Gen1×8; first-open `force_pcie_gen4` logs speed 4/4 width 8; under load **16 GT/s ×8**, H2D ~12.8 GiB/s. `pcie_set_readrq(4096)` live (was 512). Rebench n=8 after MRR+Gen4: short decode **76.18** (stock 77.11, −1.2%; was −3.7% after FB-only), short prefill 36.96 (+2.3%), long prefill 2065 (~parity), long decode 87.69 (+9.4%). `moe_cache_size` still **4934** (stock 5122) — next residual.
+- **FB_GET_INFO_V2 free stuck ~30 MiB — FIXED & LIVE.** `GpuFacts.fb_bytes` published from GSP; cuMemGetInfo total still ~23694 MiB (≈ client heap; stock nvidia-smi total field ~23768).
+
+
+## 0a. Previous status (2026-12-02 ~01:05 UTC, host `rog`)
+
+- **FB_GET_INFO_V2 free stuck ~30 MiB on GA10x (inference sizing gap) — FIXED & LIVE on `rog`:** Root cause — `gsp_route::pre` forwarded `0x20801303` to GSP-RM, but split-RM client video heap is kernel-side (`ga10x_mem` + `memory::video`), so GSP's `HEAP_FREE` never tracks CUDA allocs. Patch: kernel-side answer for `FB_GET_INFO_V2` + `fb_info_v2_with_heap` using `[heap_base, client_last]`. Verified idle free ~23432 MiB (was 29.8) with exact 1 GiB alloc delta. FreeToken: free-before-load 22.86 GiB, `moe_cache_size=4934` (stock 5122). Rebench n=8 after fix in `inference-benchmarks-nvdriver-ab.txt` (short prefill at/above stock; short decode still a few % behind — residual not FB-free).
+
+## 0b. Previous status (2026-12-01 19:46 UTC)
 
 - **PROACTIVE ROUND 2 100% PARITY PORT COMPLETE (`Wave 6 -> Wave 7 -> Wave 8 -> Wave 9`), GROUNDED STRICTLY IN REA (`nv-kernel.o_binary` 580.178.04 + `captures/golden/stock-620.73.04.json`) & VERIFIED WITH FULL VALIDATION GATES (`1,075` `nv-rs-core` tests + `2` `nv-rs-abi` + `1/1` `stock_capture_controls` with **0 open gaps**, `clippy -D warnings`, `IBT=0` & `IBT=1` `make modules` + `check_kernel_module.py` `largest_stack: 1016` / `0` GOT / `0` `memcpy` / `0` SIMD / `0` naked-ret / `0` bare-indirect, `18/18` `test_gate_cases.py`, and QEMU EDU non-IOMMU + `--iommu`):**
   - **Wave 6 (`e83dd0e`):** Live hardware channel teardown (`detach_full`/`gpu_release_full` with `&mut LIVE_ENGINES` on `/dev/nvidiaN` close & PCI remove); 3 kernel hot-unplug/unregister UAF fixes (`rmapi_node.c` `runtime_start_users` drain + `nv_rs_rmapi_mmap` IO lease pin, `hwmon_adapter.c` unregister-before-slot-release); Issue `#18` single-SXM2 GV100 PCE2LCE topology wiring (`nvlink_is_fused_off` + `select_gv100_pce2lce_topology`, reprogrammed after peer discovery); `0x2080_3801` GRMGR hijack fix & `video_memory` reply staging; live BAR0 GV100 FBPA ECC polling (`0x900000 + i*0x4000 + {0x478, 0x480, 0x488}`) feeding `0x2080b400`/`0x2080b402`/`0xc3e10101` (`_nv029277rm` exact 1552 B layout) + `signal_hbm_instability()`, `HbmSession` + `HbmAutoBackoff` integration, truthful telemetry (no fabricated power/InfoROM/non-GV100 short-name), and clean `/proc/driver/nvidia` co-load handling.
