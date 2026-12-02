@@ -4,7 +4,26 @@ Written 2026-11-23 UTC for an agent taking over; updated **2026-11-24 07:00 UTC*
 of every step, is preserved unchanged as `reports/HANDOFF-history-through-2026-11-20.md`. This
 file is the current entry point; go to the history file for detail on any item.
 
-## 0. Latest status (2026-12-02 ~07:18 UTC, host `rog`)
+## 0. Latest status (2026-12-02 ~10:10 UTC, host `rog`)
+
+- **FreeToken stack (live):** `SPARSE=160`, `--moe-prefill-hit-d2d`, MTP `mtp-q2_0.gguf` **k=3**, moe_cache **5156**. Driver still `rog/ga10x-freetoken-parity` `srcversion=9BA53C951DCCAA0B07B473A`.
+- **MTP ladder:** Unsloth shared-Q8 draft incompatible (no `mtp.*`; llama.cpp `blk.48.*`). Steps sweep n=8: k=2 short **83.4** / long **81.3**; k=3 short **76.7** / long **91.8**; k=4 short **69.4** / long **95.2**. Live left on **k=3** (balanced). temp=0 @ k=2 short mean **88.4**.
+- **SPARSE:** interactive/tuner TTFT ~0.6–1.8s (was ~3.3s full-layer); long full-prefill still ~2.4k tok/s with hit-d2d. MoE warm hit ~85–88%; hybrid fetch healthy (~1.15 fetch / ~3.7 cpu per layer-step).
+- **Long-decode “−6%” vs ClockPM 90.86:** n=8 mean noise/outliers; peaks still 90–93. Not a PCIe×16 issue (decode not link-bound at Gen4×8).
+- FreeToken fork pushes: `e62593d` sparse TTFT (+shm harden). Config: `/home/dre/freetoken.sh` + systemd `sparse.conf`.
+
+## 0a. Previous status (2026-12-02 ~07:53 UTC, host `rog`)
+
+- **Live on `rog/ga10x-freetoken-parity` (upstream/master + FreeToken fixes), n=8 rebench done.** short decode **74.02** (stock 77.11 −4.0%; prior ClockPM-only **76.52**), short prefill **37.56**, long prefill **2073**, long decode **86.87** (+8.4% vs stock). moe_cache **5156**, free-before **23.33** held. Upstream merge did not improve short decode vs ClockPM-only; no regression in sizing/PCIe basics.
+- **Installed** `srcversion=9BA53C951DCCAA0B07B473A` via `BUILD_BRIDGES=0 ./install.sh`.
+
+## 0a. Previous status (2026-12-02 ~07:45 UTC, host `rog`)
+
+- **Next: rebuild+install `rog/ga10x-freetoken-parity` (upstream/master + our FreeToken fixes) and rebench.** Branch already contains the overnight QuixiAI 28 commits; live `.ko` is still pre-merge 0.2.0. Expect overlap help from upstream FB_GET_INFO_V2 heap stats (#162), `force_pcie_gen` in adapter_start (#174), Wave 7A lock/UAF hardening — plus our INTERNAL 32 MiB / ClockPM / MaxReadReq.
+- **Short-decode residual ~CLOSED (−0.8% vs stock) on pre-merge tree:** ClockPM clear live; n=8 short **76.52** / long decode **90.86**.
+- **moe_cache CLOSED (5156).** FB free + MaxReadReq 4096 on pre-merge tree.
+
+## 0a. Previous status (2026-12-02 ~07:18 UTC, host `rog`)
 
 - **Short-decode residual ~CLOSED (−0.8% vs stock):** ClockPM Enable cleared (`PCI_EXP_LNKCTL_CLKREQ_EN`) live + `power/control=on`; n=8: short decode **76.52** (stock 77.11), short prefill **37.73**, long prefill **2068**, long decode **90.86** (+13.3%). Patched into `pci_adapter.c` + `ga10x::force_pcie_gen4` (not yet reinstalled). Idle still Gen1 (Dynamic Link Speed); under load Gen4×8. MTP accept variance remains (max 87.57). Stock short baseline is only n=2.
 - **moe_cache CLOSED (5156).** FB free + MaxReadReq 4096 LIVE.
