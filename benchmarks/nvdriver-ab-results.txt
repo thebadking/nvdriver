@@ -1,0 +1,549 @@
+
+======= STOCK BASELINE 2026-12-01T23:28:53Z =======
+driver=610.57.04 filename=/lib/modules/6.8.0-147-generic/updates/dkms/nvidia.ko.zst
+index, name, driver_version, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 3090 Ti, 610.57.04, 23768 MiB, 0 %
+1, NVIDIA GeForce RTX 3090 Ti, 610.57.04, 4 MiB, 0 %
+
+==============================================================================
+Benchmark started: 2026-12-01T23:28:54+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=GPU 0 only; stock nvidia 610.57.04; GPU 1 idle  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28938.54, "decode_timing": "stream estimate", "decode_tps": 70.74, "prefill_ms": 4173.37, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 34.5, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 28938.542342744768, "stream_ttft_ms": 4173.370468895882, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 33113.17}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 24518.19, "decode_timing": "stream estimate", "decode_tps": 83.49, "prefill_ms": 3812.38, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.77, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 24518.19444866851, "stream_ttft_ms": 3812.378845177591, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 28331.31}
+prefill_tps_mean=36.14 min=34.50 max=37.77
+decode_tps_mean=77.11 min=70.74 max=83.49
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1769.17, "decode_timing": "stream estimate", "decode_tps": 71.79, "prefill_ms": 4015.43, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2027.18, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1769.1684472374618, "stream_ttft_ms": 4015.4303037561476, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5785.27}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1434.77, "decode_timing": "stream estimate", "decode_tps": 88.52, "prefill_ms": 3888.24, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2093.49, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1434.7681910730898, "stream_ttft_ms": 3888.2360267452896, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5323.68}
+prefill_tps_mean=2060.34 min=2027.18 max=2093.49
+decode_tps_mean=80.16 min=71.79 max=88.52
+Benchmark finished: 2026-12-01T23:30:06+00:00
+
+======= NVIDIA_RS v0.2.0 2026-12-02T00:42:24Z =======
+driver=nvidia_rs 0.2.0 ga10x_gsp=1 userspace=580.178.04
+notes=meminfo synth (FB free stuck); namespace /dev/shm size=90%; HOME/XDG for dre
+index, name, driver_version, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 3090 Ti, 580.178.04, 24233 MiB, 0 %
+1, NVIDIA GeForce RTX 3090 Ti, 580.178.04, 24233 MiB, 0 %
+gpu_allocation=GPU 0 only; nvidia_rs; GPU 1 present but unused by worker
+
+
+==============================================================================
+Benchmark started: 2026-12-02T00:42:24+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=GPU 0 only; nvidia_rs v0.2.0 + 580 userspace namespace  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 29183.21, "decode_timing": "stream estimate", "decode_tps": 70.14, "prefill_ms": 4555.48, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 31.61, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 29183.21467999999, "stream_ttft_ms": 4555.484233000016, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 33739.69}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27862.81, "decode_timing": "stream estimate", "decode_tps": 73.47, "prefill_ms": 3810.92, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.79, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 27862.80861199998, "stream_ttft_ms": 3810.920978000013, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31674.53}
+prefill_tps_mean=34.70 min=31.61 max=37.79
+decode_tps_mean=71.81 min=70.14 max=73.47
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1700.07, "decode_timing": "stream estimate", "decode_tps": 74.7, "prefill_ms": 4261.58, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 1910.09, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1700.0677209999822, "stream_ttft_ms": 4261.584502000005, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5962.41}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1492.31, "decode_timing": "stream estimate", "decode_tps": 85.1, "prefill_ms": 4027.58, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2021.07, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1492.3119129999804, "stream_ttft_ms": 4027.5789380000333, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5520.89}
+prefill_tps_mean=1965.58 min=1910.09 max=2021.07
+decode_tps_mean=79.90 min=74.70 max=85.10
+Benchmark finished: 2026-12-02T00:43:41+00:00
+
+------- COMPARISON (means) -------
+workload                         stock 610.57.04    nvidia_rs v0.2.0    delta
+short decode tok/s               77.11             71.81               -6.9%
+short prefill tok/s              36.14             34.70               -4.0%
+long  prefill tok/s              2060.34           1965.58             -4.6%
+long  decode tok/s               80.16             79.90               -0.3%
+notes: FreeToken model7 MTP3 on GPU0; nvidia_rs needed (1) torch mem_get_info synth
+because FB_GET_INFO_V2 free is stuck ~30MiB while allocs succeed, (2) namespace
+/dev/shm size=90% (default 50% SIGBUS'd shared expert banks).
+
+==============================================================================
+Benchmark started: 2026-12-02T00:53:59+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=nvidia_rs v0.2.0 rebench n=8 (variance check)  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 29449.95, "decode_timing": "stream estimate", "decode_tps": 69.51, "prefill_ms": 4727.25, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 30.46, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 29449.94899099993, "stream_ttft_ms": 4727.252756000098, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 34178.75}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27338.7, "decode_timing": "stream estimate", "decode_tps": 74.88, "prefill_ms": 3812.56, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.77, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 27338.695566000068, "stream_ttft_ms": 3812.5554270000066, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31151.99}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28367.93, "decode_timing": "stream estimate", "decode_tps": 72.16, "prefill_ms": 3812.17, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.77, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 28367.933699000103, "stream_ttft_ms": 3812.1702779999396, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32180.81}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 30272.31, "decode_timing": "stream estimate", "decode_tps": 67.62, "prefill_ms": 3810.61, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.79, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 30272.31097699996, "stream_ttft_ms": 3810.6082609999703, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 34083.61}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28499.03, "decode_timing": "stream estimate", "decode_tps": 71.83, "prefill_ms": 3808.66, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 28499.03414300002, "stream_ttft_ms": 3808.6606050001137, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32308.41}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27255.17, "decode_timing": "stream estimate", "decode_tps": 75.11, "prefill_ms": 3812.81, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.77, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 27255.172958999992, "stream_ttft_ms": 3812.8122960001747, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31068.7}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27046.39, "decode_timing": "stream estimate", "decode_tps": 75.68, "prefill_ms": 3811.96, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.78, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 27046.392703000038, "stream_ttft_ms": 3811.956151000004, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30859.04}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27153.88, "decode_timing": "stream estimate", "decode_tps": 75.39, "prefill_ms": 3808.71, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 27153.877102000024, "stream_ttft_ms": 3808.713592999993, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30963.29}
+prefill_tps_mean=36.87 min=30.46 max=37.81
+decode_tps_mean=72.77 min=67.62 max=75.68
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1979.75, "decode_timing": "stream estimate", "decode_tps": 64.15, "prefill_ms": 4219.77, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 1929.01, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1979.7452559998874, "stream_ttft_ms": 4219.772848000048, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 6200.43}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1504.97, "decode_timing": "stream estimate", "decode_tps": 84.39, "prefill_ms": 4010.64, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2029.6, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1504.9652149998565, "stream_ttft_ms": 4010.638749000009, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5516.32}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1441.0, "decode_timing": "stream estimate", "decode_tps": 88.13, "prefill_ms": 3906.81, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2083.54, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 1440.9973499998614, "stream_ttft_ms": 3906.8058489999657, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5348.65}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 2149.6, "decode_timing": "stream estimate", "decode_tps": 59.08, "prefill_ms": 3895.12, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2089.8, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 2149.5995850000327, "stream_ttft_ms": 3895.11807100007, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 6045.42}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1827.67, "decode_timing": "stream estimate", "decode_tps": 69.49, "prefill_ms": 3876.5, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2099.83, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 1827.6735990000361, "stream_ttft_ms": 3876.5013479999197, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5705.04}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1437.61, "decode_timing": "stream estimate", "decode_tps": 88.34, "prefill_ms": 3906.03, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2083.96, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 1437.6096670000607, "stream_ttft_ms": 3906.029419999868, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5344.37}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1433.03, "decode_timing": "stream estimate", "decode_tps": 88.62, "prefill_ms": 3900.38, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2086.98, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 1433.0267880000065, "stream_ttft_ms": 3900.380541000004, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5334.27}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1461.07, "decode_timing": "stream estimate", "decode_tps": 86.92, "prefill_ms": 3908.2, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2082.8, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 1461.0721889998786, "stream_ttft_ms": 3908.1954519999726, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5369.97}
+prefill_tps_mean=2060.69 min=1929.01 max=2099.83
+decode_tps_mean=78.64 min=59.08 max=88.62
+Benchmark finished: 2026-12-02T00:59:00+00:00
+
+======= NVIDIA_RS v0.2.0 FB_GET_INFO_V2 kernel-side fix 2026-12-02T01:10Z =======
+driver=nvidia_rs 0.2.0 ga10x_gsp=1 userspace=580.178.04
+notes=FB_GET_INFO_V2 answered kernel-side (was GSP stuck ~30MiB); moe_cache_size=4934 (stock 5122); free before load 22.86 GiB
+
+==============================================================================
+Benchmark started: 2026-12-02T01:09:32+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=nvidia_rs v0.2.0 FB fix n=8  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28878.35, "decode_timing": "stream estimate", "decode_tps": 70.88, "prefill_ms": 3966.52, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 36.3, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 28878.348609000113, "stream_ttft_ms": 3966.520593000041, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32845.59}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26385.82, "decode_timing": "stream estimate", "decode_tps": 77.58, "prefill_ms": 3810.56, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.79, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 26385.82330400004, "stream_ttft_ms": 3810.5641949996425, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30197.11}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27071.16, "decode_timing": "stream estimate", "decode_tps": 75.62, "prefill_ms": 3804.87, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.85, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 27071.161498000038, "stream_ttft_ms": 3804.8683150000215, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30876.74}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27306.93, "decode_timing": "stream estimate", "decode_tps": 74.96, "prefill_ms": 3807.04, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 27306.930433999696, "stream_ttft_ms": 3807.037240000227, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31114.67}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28243.08, "decode_timing": "stream estimate", "decode_tps": 72.48, "prefill_ms": 3804.51, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.85, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 28243.08155200015, "stream_ttft_ms": 3804.5052349998514, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32048.46}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27590.53, "decode_timing": "stream estimate", "decode_tps": 74.19, "prefill_ms": 3804.17, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.85, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 27590.525143999912, "stream_ttft_ms": 3804.1718849999597, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31395.41}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27963.58, "decode_timing": "stream estimate", "decode_tps": 73.2, "prefill_ms": 3836.26, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.54, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 27963.57533199989, "stream_ttft_ms": 3836.255789000006, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31800.53}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28951.18, "decode_timing": "stream estimate", "decode_tps": 70.71, "prefill_ms": 3808.07, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 28951.18262699998, "stream_ttft_ms": 3808.066949000022, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32759.95}
+prefill_tps_mean=37.60 min=36.30 max=37.85
+decode_tps_mean=73.70 min=70.71 max=77.58
+
+WORKLOAD: long prefill / 8 repeated paragraphs / 128-token generation
+prompt_chars=1831 prompt_words=240 prompt_sha256=e22c2a6957af24beb41bd0f801adf228d19721a6be55c77f4a7624357307acf0
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 2163.91, "decode_timing": "stream estimate", "decode_tps": 58.69, "prefill_ms": 3886.26, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 76.17, "prompt_tokens": 296, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 2163.9052500004254, "stream_ttft_ms": 3886.259709999649, "usage": {"completion_tokens": 128, "prompt_tokens": 296, "total_tokens": 424}}, "wall_ms": 6050.87}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 2033.33, "decode_timing": "stream estimate", "decode_tps": 62.46, "prefill_ms": 3785.01, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 78.2, "prompt_tokens": 296, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 2033.327236000332, "stream_ttft_ms": 3785.0100759997076, "usage": {"completion_tokens": 128, "prompt_tokens": 296, "total_tokens": 424}}, "wall_ms": 5819.09}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 2391.53, "decode_timing": "stream estimate", "decode_tps": 53.1, "prefill_ms": 3783.02, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 78.24, "prompt_tokens": 296, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 2391.533041999992, "stream_ttft_ms": 3783.016783000221, "usage": {"completion_tokens": 128, "prompt_tokens": 296, "total_tokens": 424}}, "wall_ms": 6175.25}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 2342.32, "decode_timing": "stream estimate", "decode_tps": 54.22, "prefill_ms": 3783.91, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 78.23, "prompt_tokens": 296, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 2342.322417000105, "stream_ttft_ms": 3783.9093069997034, "usage": {"completion_tokens": 128, "prompt_tokens": 296, "total_tokens": 424}}, "wall_ms": 6126.96}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1600.74, "decode_timing": "stream estimate", "decode_tps": 79.34, "prefill_ms": 3780.32, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 78.3, "prompt_tokens": 296, "requested_output_tokens": 128, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 1600.7392609999442, "stream_ttft_ms": 3780.3216070001326, "usage": {"completion_tokens": 128, "prompt_tokens": 296, "total_tokens": 424}}, "wall_ms": 5381.77}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 2086.56, "decode_timing": "stream estimate", "decode_tps": 60.87, "prefill_ms": 3781.53, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 78.28, "prompt_tokens": 296, "requested_output_tokens": 128, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 2086.5553120002005, "stream_ttft_ms": 3781.5304439996, "usage": {"completion_tokens": 128, "prompt_tokens": 296, "total_tokens": 424}}, "wall_ms": 5868.93}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 2005.76, "decode_timing": "stream estimate", "decode_tps": 63.32, "prefill_ms": 3783.2, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 78.24, "prompt_tokens": 296, "requested_output_tokens": 128, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 2005.7603939999353, "stream_ttft_ms": 3783.197664999989, "usage": {"completion_tokens": 128, "prompt_tokens": 296, "total_tokens": 424}}, "wall_ms": 5789.86}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1871.88, "decode_timing": "stream estimate", "decode_tps": 67.85, "prefill_ms": 3783.15, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 78.24, "prompt_tokens": 296, "requested_output_tokens": 128, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 1871.8762609996702, "stream_ttft_ms": 3783.149477000279, "usage": {"completion_tokens": 128, "prompt_tokens": 296, "total_tokens": 424}}, "wall_ms": 5655.75}
+prefill_tps_mean=77.99 min=76.17 max=78.30
+decode_tps_mean=62.48 min=53.10 max=79.34
+Benchmark finished: 2026-12-02T01:14:32+00:00
+
+==============================================================================
+Benchmark started: 2026-12-02T01:14:48+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=nvidia_rs v0.2.0 FB fix long n=8  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 64, "decode_ms": 848.53, "decode_timing": "stream estimate", "decode_tps": 74.25, "prefill_ms": 3805.18, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.84, "prompt_tokens": 144, "requested_output_tokens": 64, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 848.5306319998926, "stream_ttft_ms": 3805.1788029997624, "usage": {"completion_tokens": 64, "prompt_tokens": 144, "total_tokens": 208}}, "wall_ms": 4654.43}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 64, "decode_ms": 1209.7, "decode_timing": "stream estimate", "decode_tps": 52.08, "prefill_ms": 3804.42, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.85, "prompt_tokens": 144, "requested_output_tokens": 64, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1209.6973749999052, "stream_ttft_ms": 3804.423636000138, "usage": {"completion_tokens": 64, "prompt_tokens": 144, "total_tokens": 208}}, "wall_ms": 5014.83}
+prefill_tps_mean=37.84 min=37.84 max=37.85
+decode_tps_mean=63.16 min=52.08 max=74.25
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1593.89, "decode_timing": "stream estimate", "decode_tps": 79.68, "prefill_ms": 4224.15, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 1927.02, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1593.8948510001865, "stream_ttft_ms": 4224.145647999649, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5818.9}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1417.37, "decode_timing": "stream estimate", "decode_tps": 89.6, "prefill_ms": 3994.84, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2037.63, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1417.3702579996643, "stream_ttft_ms": 3994.8373750003157, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5412.93}
+prefill_tps_mean=1982.33 min=1927.02 max=2037.63
+decode_tps_mean=84.64 min=79.68 max=89.60
+Benchmark finished: 2026-12-02T01:15:09+00:00
+
+==============================================================================
+Benchmark started: 2026-12-02T01:15:18+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=nvidia_rs v0.2.0 FB fix full n=8  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26186.19, "decode_timing": "stream estimate", "decode_tps": 78.17, "prefill_ms": 3808.63, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 26186.190497000098, "stream_ttft_ms": 3808.628408000004, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 29995.56}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28137.58, "decode_timing": "stream estimate", "decode_tps": 72.75, "prefill_ms": 3805.18, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.84, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 28137.575860000197, "stream_ttft_ms": 3805.1818700000695, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31943.47}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26845.01, "decode_timing": "stream estimate", "decode_tps": 76.25, "prefill_ms": 3804.68, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.85, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 26845.005605000097, "stream_ttft_ms": 3804.6848809999574, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30650.57}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28970.1, "decode_timing": "stream estimate", "decode_tps": 70.66, "prefill_ms": 3803.79, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.86, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 28970.09594200017, "stream_ttft_ms": 3803.785603000051, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32774.59}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27302.5, "decode_timing": "stream estimate", "decode_tps": 74.97, "prefill_ms": 3806.06, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.83, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 27302.49704500011, "stream_ttft_ms": 3806.0579729999517, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31109.27}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27986.09, "decode_timing": "stream estimate", "decode_tps": 73.14, "prefill_ms": 3806.49, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.83, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 27986.09221300012, "stream_ttft_ms": 3806.491536000067, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31793.64}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27268.05, "decode_timing": "stream estimate", "decode_tps": 75.07, "prefill_ms": 3804.24, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.85, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 27268.054222000046, "stream_ttft_ms": 3804.243926000254, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31073.02}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27921.91, "decode_timing": "stream estimate", "decode_tps": 73.31, "prefill_ms": 3804.15, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.85, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 27921.90684199977, "stream_ttft_ms": 3804.1545010000846, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31726.77}
+prefill_tps_mean=37.84 min=37.81 max=37.86
+decode_tps_mean=74.29 min=70.66 max=78.17
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1636.38, "decode_timing": "stream estimate", "decode_tps": 77.61, "prefill_ms": 3902.07, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2086.07, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1636.3757450003504, "stream_ttft_ms": 3902.0725870000206, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5539.35}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1408.08, "decode_timing": "stream estimate", "decode_tps": 90.19, "prefill_ms": 3882.41, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2096.64, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1408.0783439999323, "stream_ttft_ms": 3882.4077120002585, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5291.19}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1412.43, "decode_timing": "stream estimate", "decode_tps": 89.92, "prefill_ms": 3879.9, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2097.99, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 1412.427937999837, "stream_ttft_ms": 3879.904455000087, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5293.18}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1394.54, "decode_timing": "stream estimate", "decode_tps": 91.07, "prefill_ms": 3874.73, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2100.79, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 1394.5428970000648, "stream_ttft_ms": 3874.7262789997876, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5269.97}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1443.36, "decode_timing": "stream estimate", "decode_tps": 87.99, "prefill_ms": 21847.42, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 372.58, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 1443.356458999915, "stream_ttft_ms": 21847.422154000014, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 23291.66}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1424.95, "decode_timing": "stream estimate", "decode_tps": 89.13, "prefill_ms": 3880.21, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2097.83, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 1424.9481169999854, "stream_ttft_ms": 3880.208355000377, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5305.87}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1428.12, "decode_timing": "stream estimate", "decode_tps": 88.93, "prefill_ms": 3881.73, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2097.0, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 1428.1162430002041, "stream_ttft_ms": 3881.7304730000615, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5310.74}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1416.81, "decode_timing": "stream estimate", "decode_tps": 89.64, "prefill_ms": 3878.51, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2098.74, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 1416.8149269999049, "stream_ttft_ms": 3878.514555000038, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5296.05}
+prefill_tps_mean=1880.95 min=372.58 max=2100.79
+decode_tps_mean=88.06 min=77.61 max=91.07
+Benchmark finished: 2026-12-02T01:20:29+00:00
+
+------- COMPARISON after FB_GET_INFO_V2 kernel-side fix (n=8; long prefill drops 1 TTFT outlier) -------
+workload                            stock prev synth   fb fix  vs stock
+short decode tok/s                  77.11      72.77    74.29     -3.7%
+short prefill tok/s                 36.14      36.87    37.84     +4.7%
+long prefill tok/s                2060.34    2060.69  2096.44     +1.8%
+long decode tok/s                   80.16      78.64    88.07     +9.9%
+notes: FB free now tracks video_allocated_bytes; moe_cache_size=4934 (stock 5122);
+       sitecustomize only fires if free <64 MiB. Residual short-decode gap ~3-4%.
+
+======= NVIDIA_RS v0.2.0 PCIe MaxReadReq=4096 + force_pcie_gen4 2026-12-02T01:31Z =======
+driver=nvidia_rs 0.2.0 ga10x_gsp=1 userspace=580.178.04
+notes=MaxReadReq 512->4096; ga10x force Gen4 after bar1_identity (dmesg speed 4/4 x8); idle was Gen1, under load Gen4x8 ~12.8 GiB/s; fb_bytes published (cuMemGetInfo total still ~23694 MiB)
+
+==============================================================================
+Benchmark started: 2026-12-02T01:31:15+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=nvidia_rs v0.2.0 PCIe MRR4096+Gen4 n=8  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27512.19, "decode_timing": "stream estimate", "decode_tps": 74.4, "prefill_ms": 4629.25, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 31.11, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 27512.192588999824, "stream_ttft_ms": 4629.248480000115, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32142.75}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28573.98, "decode_timing": "stream estimate", "decode_tps": 71.64, "prefill_ms": 3814.31, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.75, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 28573.97986299975, "stream_ttft_ms": 3814.3146420002267, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32389.03}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 22341.6, "decode_timing": "stream estimate", "decode_tps": 91.62, "prefill_ms": 3808.71, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 22341.600347000167, "stream_ttft_ms": 3808.7146829998346, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 26151.03}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26382.24, "decode_timing": "stream estimate", "decode_tps": 77.59, "prefill_ms": 3810.9, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.79, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 26382.23529800007, "stream_ttft_ms": 3810.8964039997772, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30193.84}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27893.52, "decode_timing": "stream estimate", "decode_tps": 73.39, "prefill_ms": 3807.5, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 27893.51980299989, "stream_ttft_ms": 3807.496379999975, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31701.74}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27073.1, "decode_timing": "stream estimate", "decode_tps": 75.61, "prefill_ms": 3808.93, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 27073.096265999993, "stream_ttft_ms": 3808.9322539999557, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30882.76}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28407.24, "decode_timing": "stream estimate", "decode_tps": 72.06, "prefill_ms": 3811.05, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.78, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 28407.24079399979, "stream_ttft_ms": 3811.0507759997745, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32219.03}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27979.52, "decode_timing": "stream estimate", "decode_tps": 73.16, "prefill_ms": 3809.07, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.8, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 27979.519360999802, "stream_ttft_ms": 3809.072568999909, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31789.35}
+prefill_tps_mean=36.96 min=31.11 max=37.82
+decode_tps_mean=76.18 min=71.64 max=91.62
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1706.32, "decode_timing": "stream estimate", "decode_tps": 74.43, "prefill_ms": 4236.28, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 1921.5, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1706.31636600001, "stream_ttft_ms": 4236.28312000028, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5943.33}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1411.75, "decode_timing": "stream estimate", "decode_tps": 89.96, "prefill_ms": 4018.19, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2025.79, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1411.7485179999676, "stream_ttft_ms": 4018.1901089999883, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5430.81}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1404.5, "decode_timing": "stream estimate", "decode_tps": 90.42, "prefill_ms": 3908.27, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2082.76, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 1404.4989509998231, "stream_ttft_ms": 3908.274214999892, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5313.5}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1417.12, "decode_timing": "stream estimate", "decode_tps": 89.62, "prefill_ms": 3891.85, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2091.55, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 1417.1210999998038, "stream_ttft_ms": 3891.846221999913, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5309.85}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1466.72, "decode_timing": "stream estimate", "decode_tps": 86.59, "prefill_ms": 3875.63, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2100.3, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 1466.7158010001913, "stream_ttft_ms": 3875.6284780001806, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5343.09}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1403.08, "decode_timing": "stream estimate", "decode_tps": 90.51, "prefill_ms": 3878.59, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2098.7, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 1403.083124999739, "stream_ttft_ms": 3878.5862600002474, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5282.53}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1408.81, "decode_timing": "stream estimate", "decode_tps": 90.15, "prefill_ms": 3877.32, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2099.39, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 1408.813766000094, "stream_ttft_ms": 3877.3172139999588, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5286.84}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1413.35, "decode_timing": "stream estimate", "decode_tps": 89.86, "prefill_ms": 3873.83, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2101.28, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 1413.3463650000522, "stream_ttft_ms": 3873.8303780000933, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5288.11}
+prefill_tps_mean=2065.16 min=1921.50 max=2101.28
+decode_tps_mean=87.69 min=74.43 max=90.51
+Benchmark finished: 2026-12-02T01:36:05+00:00
+
+------- COMPARISON after PCIe MaxReadReq=4096 + force_pcie_gen4 (n=8) -------
+workload                            stock   fb fix   pcie+   vs stock
+short decode tok/s                  77.11    74.29   76.18     -1.2%
+short prefill tok/s                 36.14    37.84   36.96     +2.3%
+long prefill tok/s                2060.34  2096.44  2065.16     +0.2%
+long decode tok/s                   80.16    88.07   87.69     +9.4%
+notes: MaxReadReq 4096 live; Gen4×8 under load (12.8 GiB/s); moe_cache still 4934 (stock 5122);
+       short-decode gap narrowed ~3.7% -> ~1.2%. Next: moe_cache/FB usable residual (~188 experts).
+
+======= NVIDIA_RS v0.2.0 INTERNAL carve 512->32 MiB (GSP rsvd=0 fallback) 2026-12-02T01:47Z =======
+driver=nvidia_rs 0.2.0 ga10x_gsp=1 userspace=580.178.04
+notes=Stop double-carving 512MiB from client heap; GSP rsvdSize=0 so INTERNAL_MIN=32MiB fallback. free-before 23.33 GiB (stock 23.26); moe_cache_size=5156 (stock 5122)
+
+==============================================================================
+Benchmark started: 2026-12-02T01:47:31+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=nvidia_rs v0.2.0 heap32MiB n=8  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28473.51, "decode_timing": "stream estimate", "decode_tps": 71.89, "prefill_ms": 4844.96, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 29.72, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 28473.511572999996, "stream_ttft_ms": 4844.962776000102, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 33319.96}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28275.44, "decode_timing": "stream estimate", "decode_tps": 72.39, "prefill_ms": 3837.95, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.52, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 28275.436805000027, "stream_ttft_ms": 3837.950658000409, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32114.09}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28144.08, "decode_timing": "stream estimate", "decode_tps": 72.73, "prefill_ms": 3825.92, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.64, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 28144.083410999883, "stream_ttft_ms": 3825.91985199997, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31970.72}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27228.12, "decode_timing": "stream estimate", "decode_tps": 75.18, "prefill_ms": 3820.84, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.69, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 27228.11569299938, "stream_ttft_ms": 3820.839954000803, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31049.66}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28243.36, "decode_timing": "stream estimate", "decode_tps": 72.48, "prefill_ms": 3807.81, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 28243.355176000478, "stream_ttft_ms": 3807.808832999399, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32051.89}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28551.71, "decode_timing": "stream estimate", "decode_tps": 71.69, "prefill_ms": 3807.67, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 28551.714791999984, "stream_ttft_ms": 3807.6704189998054, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32360.12}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26637.35, "decode_timing": "stream estimate", "decode_tps": 76.85, "prefill_ms": 3809.97, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.8, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 26637.351638999462, "stream_ttft_ms": 3809.97274100082, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30448.01}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27515.67, "decode_timing": "stream estimate", "decode_tps": 74.39, "prefill_ms": 3807.47, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 27515.666194000005, "stream_ttft_ms": 3807.4706010002046, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31323.85}
+prefill_tps_mean=36.73 min=29.72 max=37.82
+decode_tps_mean=73.45 min=71.69 max=76.85
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1942.75, "decode_timing": "stream estimate", "decode_tps": 65.37, "prefill_ms": 4270.53, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 1906.09, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1942.745711000498, "stream_ttft_ms": 4270.525700999315, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 6213.97}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1415.32, "decode_timing": "stream estimate", "decode_tps": 89.73, "prefill_ms": 4017.07, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2026.35, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1415.3187770007207, "stream_ttft_ms": 4017.0727949998764, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5433.25}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1394.22, "decode_timing": "stream estimate", "decode_tps": 91.09, "prefill_ms": 3936.28, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2067.94, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 1394.2157749997932, "stream_ttft_ms": 3936.2826950000454, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5331.19}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1381.03, "decode_timing": "stream estimate", "decode_tps": 91.96, "prefill_ms": 3906.11, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2083.91, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 1381.0320359998514, "stream_ttft_ms": 3906.1102329997084, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5287.99}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1360.15, "decode_timing": "stream estimate", "decode_tps": 93.37, "prefill_ms": 3875.71, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2100.26, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 1360.1494360000288, "stream_ttft_ms": 3875.705470999492, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5236.56}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1354.5, "decode_timing": "stream estimate", "decode_tps": 93.76, "prefill_ms": 3876.32, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2099.93, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 1354.4951809999475, "stream_ttft_ms": 3876.3212300000305, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5231.67}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1365.89, "decode_timing": "stream estimate", "decode_tps": 92.98, "prefill_ms": 3873.86, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2101.26, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 1365.8926699999938, "stream_ttft_ms": 3873.858140000266, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5240.46}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1376.7, "decode_timing": "stream estimate", "decode_tps": 92.25, "prefill_ms": 3874.31, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2101.02, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 1376.699649999864, "stream_ttft_ms": 3874.3060390006576, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5251.87}
+prefill_tps_mean=2060.84 min=1906.09 max=2101.26
+decode_tps_mean=88.81 min=65.37 max=93.76
+Benchmark finished: 2026-12-02T01:52:29+00:00
+
+------- COMPARISON after INTERNAL 512->32 MiB (n=8) -------
+workload                            stock    pcie+   heap32   vs stock
+short decode tok/s                  77.11    76.18    73.45     -4.7%
+short prefill tok/s                 36.14    36.96    36.73     +1.6%
+long prefill tok/s                2060.34  2065.16  2060.84     +0.0%
+long decode tok/s                   80.16    87.69    88.81    +10.8%
+notes: moe_cache 5156 (stock 5122) — CLOSED; free-before 23.33 vs stock 23.26 GiB.
+       short-decode means noisy (pcie+ had a 91.6 outlier); median ~73-75 both runs.
+       Residual short-decode ~4% vs stock still open.
+
+
+======= NVIDIA_RS v0.2.0 ClockPM cleared + power/control=on (live, no reload) 2026-12-02T07:13Z =======
+driver=nvidia_rs 0.2.0 heap32 live; ClockPM Enable cleared via setpci; runtime PM=on
+notes=short-decode chase: ASPM already off; ClockPM was +; Gen4 under load already; MTP accept_len 1.8-2.6 drives tok/s variance; stock short n=2 noisy (70.74/83.49)
+
+
+==============================================================================
+Benchmark started: 2026-12-02T07:13:25+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=nvidia_rs v0.2.0 ClockPM-off n=8  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27792.79, "decode_timing": "stream estimate", "decode_tps": 73.65, "prefill_ms": 3874.87, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.16, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 27792.78704600074, "stream_ttft_ms": 3874.8682019977423, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31668.38}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26839.6, "decode_timing": "stream estimate", "decode_tps": 76.27, "prefill_ms": 3807.71, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 26839.59646400035, "stream_ttft_ms": 3807.7102179995563, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30648.02}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27041.22, "decode_timing": "stream estimate", "decode_tps": 75.7, "prefill_ms": 3806.97, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.83, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 27041.215798999474, "stream_ttft_ms": 3806.965477000631, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30849.14}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27242.72, "decode_timing": "stream estimate", "decode_tps": 75.14, "prefill_ms": 3812.11, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.77, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 27242.723567000212, "stream_ttft_ms": 3812.1121829972253, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31055.56}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26646.31, "decode_timing": "stream estimate", "decode_tps": 76.82, "prefill_ms": 3808.92, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 26646.3110850018, "stream_ttft_ms": 3808.922648000589, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30455.96}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27899.47, "decode_timing": "stream estimate", "decode_tps": 73.37, "prefill_ms": 3807.96, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 27899.472893001075, "stream_ttft_ms": 3807.964724001067, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31708.32}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 23374.35, "decode_timing": "stream estimate", "decode_tps": 87.57, "prefill_ms": 3807.84, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 23374.348258999817, "stream_ttft_ms": 3807.8405229971395, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 27182.9}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27800.77, "decode_timing": "stream estimate", "decode_tps": 73.63, "prefill_ms": 3805.27, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.84, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 27800.77343800076, "stream_ttft_ms": 3805.268686999625, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31606.75}
+prefill_tps_mean=37.73 min=37.16 max=37.84
+decode_tps_mean=76.52 min=73.37 max=87.57
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1565.3, "decode_timing": "stream estimate", "decode_tps": 81.13, "prefill_ms": 4270.67, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 1906.03, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1565.2977070021734, "stream_ttft_ms": 4270.6658729985065, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5836.67}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1374.74, "decode_timing": "stream estimate", "decode_tps": 92.38, "prefill_ms": 3938.2, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2066.94, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1374.738578000688, "stream_ttft_ms": 3938.1963410014578, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5313.81}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1404.99, "decode_timing": "stream estimate", "decode_tps": 90.39, "prefill_ms": 3897.97, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2088.27, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 1404.987030000484, "stream_ttft_ms": 3897.9713859989715, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5303.68}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1407.08, "decode_timing": "stream estimate", "decode_tps": 90.26, "prefill_ms": 3889.96, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2092.57, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 1407.0776529988507, "stream_ttft_ms": 3889.956991002691, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5298.05}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1367.13, "decode_timing": "stream estimate", "decode_tps": 92.9, "prefill_ms": 3882.2, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2096.75, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 1367.1306910000567, "stream_ttft_ms": 3882.198654999229, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5250.05}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1363.94, "decode_timing": "stream estimate", "decode_tps": 93.11, "prefill_ms": 3875.04, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2100.62, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 1363.939875998767, "stream_ttft_ms": 3875.039148999349, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5239.86}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1353.36, "decode_timing": "stream estimate", "decode_tps": 93.84, "prefill_ms": 3877.64, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2099.21, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 1353.3592539970414, "stream_ttft_ms": 3877.641750001203, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5231.72}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1367.72, "decode_timing": "stream estimate", "decode_tps": 92.85, "prefill_ms": 3877.75, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2099.16, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 1367.7246320003178, "stream_ttft_ms": 3877.7483820013003, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5246.35}
+prefill_tps_mean=2068.69 min=1906.03 max=2100.62
+decode_tps_mean=90.86 min=81.13 max=93.84
+Benchmark finished: 2026-12-02T07:18:13+00:00
+
+------- COMPARISON after ClockPM clear + power/control=on (n=8, no reload) -------
+workload                            stock    heap32  clockpm   vs stock
+short decode tok/s                  77.11    73.45    76.52     -0.8%
+short prefill tok/s                 36.14    36.73    37.73     +4.4%
+long prefill tok/s                2060.34  2060.84  2068.69     +0.4%
+long decode tok/s                   80.16    88.81    90.86    +13.3%
+notes: ClockPM Enable cleared (setpci live; also patched into pci_adapter + force_pcie_gen4).
+       Short decode within noise of stock n=2 mean; max 87.57 (MTP variance). Median warm ~75.
+       No module reload — code patch pending install for persistence across bind.
+
+
+
+======= NVIDIA_RS upstream+fixes (rog/ga10x-freetoken-parity) 2026-12-02T07:48Z =======
+driver=nvidia_rs rebuilt from upstream/master + FreeToken A/B fixes; moe_cache=5156 free-before=23.33
+srcversion=9BA53C951DCCAA0B07B473A
+
+
+==============================================================================
+Benchmark started: 2026-12-02T07:48:06+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=nvidia_rs upstream+fixes n=8  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 29821.34, "decode_timing": "stream estimate", "decode_tps": 68.64, "prefill_ms": 4019.94, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 35.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 29821.335118002025, "stream_ttft_ms": 4019.9375839983986, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 33842.0}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28023.34, "decode_timing": "stream estimate", "decode_tps": 73.05, "prefill_ms": 3810.72, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.79, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 28023.339064999163, "stream_ttft_ms": 3810.715996998624, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31834.79}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26762.08, "decode_timing": "stream estimate", "decode_tps": 76.49, "prefill_ms": 3806.83, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.83, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 26762.078121999366, "stream_ttft_ms": 3806.8274409997684, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30569.61}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27809.04, "decode_timing": "stream estimate", "decode_tps": 73.61, "prefill_ms": 3808.67, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 27809.04437099889, "stream_ttft_ms": 3808.6723430023994, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31618.43}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27439.5, "decode_timing": "stream estimate", "decode_tps": 74.6, "prefill_ms": 3809.06, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.8, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 27439.501060998737, "stream_ttft_ms": 3809.0590100000554, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31249.28}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27862.49, "decode_timing": "stream estimate", "decode_tps": 73.47, "prefill_ms": 3805.88, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.84, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 27862.49105999741, "stream_ttft_ms": 3805.8816470002057, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31669.09}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26971.41, "decode_timing": "stream estimate", "decode_tps": 75.9, "prefill_ms": 3807.65, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.82, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 26971.4103289989, "stream_ttft_ms": 3807.653002000734, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30779.77}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26785.12, "decode_timing": "stream estimate", "decode_tps": 76.42, "prefill_ms": 3808.24, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.81, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 26785.11959000025, "stream_ttft_ms": 3808.235920001607, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30594.07}
+prefill_tps_mean=37.56 min=35.82 max=37.84
+decode_tps_mean=74.02 min=68.64 max=76.49
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1815.26, "decode_timing": "stream estimate", "decode_tps": 69.96, "prefill_ms": 4127.48, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 1972.15, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1815.2552989995456, "stream_ttft_ms": 4127.475490000506, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5943.61}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1460.74, "decode_timing": "stream estimate", "decode_tps": 86.94, "prefill_ms": 3944.59, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2063.58, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1460.7424780006113, "stream_ttft_ms": 3944.594729000528, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5406.06}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1417.97, "decode_timing": "stream estimate", "decode_tps": 89.56, "prefill_ms": 3899.82, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2087.28, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 1417.9682829999365, "stream_ttft_ms": 3899.8196680004185, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5318.66}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1463.31, "decode_timing": "stream estimate", "decode_tps": 86.79, "prefill_ms": 3888.24, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2093.49, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 1463.3149020010023, "stream_ttft_ms": 3888.2371990002866, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5352.28}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1407.3, "decode_timing": "stream estimate", "decode_tps": 90.24, "prefill_ms": 3878.21, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2098.9, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 5, "seed": 5, "timings": {"stream_decode_span_ms": 1407.299258000421, "stream_ttft_ms": 3878.214978001779, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5286.4}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1441.18, "decode_timing": "stream estimate", "decode_tps": 88.12, "prefill_ms": 3917.31, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2077.96, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 6, "seed": 6, "timings": {"stream_decode_span_ms": 1441.178338998725, "stream_ttft_ms": 3917.3117370010004, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5359.24}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1368.59, "decode_timing": "stream estimate", "decode_tps": 92.8, "prefill_ms": 3876.57, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2099.79, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 7, "seed": 7, "timings": {"stream_decode_span_ms": 1368.5944550015847, "stream_ttft_ms": 3876.569097999891, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5246.05}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1402.24, "decode_timing": "stream estimate", "decode_tps": 90.57, "prefill_ms": 3898.9, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2087.77, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 8, "seed": 8, "timings": {"stream_decode_span_ms": 1402.2355359993526, "stream_ttft_ms": 3898.895526999695, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5301.86}
+prefill_tps_mean=2072.61 min=1972.15 max=2099.79
+decode_tps_mean=86.87 min=69.96 max=92.80
+Benchmark finished: 2026-12-02T07:53:01+00:00
+
+------- COMPARISON after upstream merge + FreeToken fixes (n=8) -------
+workload                            stock   clockpm  upstream+  vs stock
+short decode tok/s                  77.11    76.52    74.02     -4.0%
+short prefill tok/s                 36.14    37.73    37.56     +3.9%
+long prefill tok/s                2060.34  2068.69  2072.61     +0.6%
+long decode tok/s                   80.16    90.86    86.87     +8.4%
+notes: moe_cache 5156, free-before 23.33 held. Upstream did not beat ClockPM-only short decode;
+       warm cluster ~73-76 both (no 87+ outlier this run). Long decode still ahead of stock.
+
+usage: inference-benchmark.py [-h] --backend {freetoken,llama-cpp} --url URL
+                              [--model MODEL] [--out OUT]
+                              [--gpu-label GPU_LABEL]
+                              [--long-repeats LONG_REPEATS]
+                              [--long-output LONG_OUTPUT]
+                              [--baseline-output BASELINE_OUTPUT]
+                              [--repeats REPEATS] [--timeout TIMEOUT]
+inference-benchmark.py: error: the following arguments are required: --url
+
+======= NVIDIA_RS + FreeToken upstream-rebased+cpu_moe-rebuild 2026-12-02T08:21Z =======
+driver=nvidia_rs; FreeToken HEAD=e62593d (upstream 1bfb1a9 + 3 local); _cpu_moe.so rebuilt; sparse_prefill=32; hit-d2d; moe_cache=5156
+
+==============================================================================
+Benchmark started: 2026-12-02T08:21:08+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=default
+gpu_allocation=nvidia_rs upstream-rebased+cpu_moe-rebuild n=2  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 512, "decode_ms": 7411.15, "decode_timing": "stream estimate", "decode_tps": 68.95, "prefill_ms": 4434.75, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 32.47, "prompt_tokens": 144, "requested_output_tokens": 512, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 7411.154481000267, "stream_ttft_ms": 4434.745334001491, "usage": {"completion_tokens": 512, "prompt_tokens": 144, "total_tokens": 656}}, "wall_ms": 11846.61}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 512, "decode_ms": 8181.36, "decode_timing": "stream estimate", "decode_tps": 62.46, "prefill_ms": 3265.12, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 44.1, "prompt_tokens": 144, "requested_output_tokens": 512, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 8181.362888997683, "stream_ttft_ms": 3265.119311003218, "usage": {"completion_tokens": 512, "prompt_tokens": 144, "total_tokens": 656}}, "wall_ms": 11447.22}
+prefill_tps_mean=38.28 min=32.47 max=44.10
+decode_tps_mean=65.70 min=62.46 max=68.95
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1688.43, "decode_timing": "stream estimate", "decode_tps": 75.22, "prefill_ms": 4685.76, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 1737.18, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1688.4291850001318, "stream_ttft_ms": 4685.756636001315, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 6375.06}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1422.6, "decode_timing": "stream estimate", "decode_tps": 89.27, "prefill_ms": 3490.11, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2332.3, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1422.5960340008896, "stream_ttft_ms": 3490.1122779992875, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 4913.43}
+prefill_tps_mean=2034.74 min=1737.18 max=2332.30
+decode_tps_mean=82.25 min=75.22 max=89.27
+Benchmark finished: 2026-12-02T08:21:43+00:00
+
+------- COMPARISON after FreeToken upstream rebase + _cpu_moe rebuild (n=2, baseline_output=512) -------
+workload                            stock   clockpm  prior-rs  this-run
+short decode tok/s                  77.11    76.52    74.02     65.70   (n=2@512, accept~1.9–2.4; prior runs used 2048)
+short prefill tok/s                 36.14    37.73    37.56     38.28
+long prefill tok/s                2060.34  2068.69  2072.61   2034.74
+long decode tok/s                   80.16    90.86    86.87     82.25
+notes: Tree already had upstream 1bfb1a9; live worker had been on pre-rebase Python + Nov-12
+       _cpu_moe.so (missed #916 expert-split). Rebuilt all native exts, restarted.
+       Interactive short TTFT still ~0.14–0.17s (sparse prefill). Most other recent
+       upstream (inkling2/mxfp8/nvfp4/gemma4/dsv4) does not apply to Qwen3.8 GGUF hybrid MTP.
+       This n=2@512 short-decode mean is not comparable to n=8@2048; journal warm decode
+       still ~67–79 t/s with accept_len ~2.0–2.4.
+
+==============================================================================
+Benchmark started: 2026-12-02T08:21:52+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=default
+gpu_allocation=nvidia_rs upstream-rebased fair n=2@2048  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 25542.16, "decode_timing": "stream estimate", "decode_tps": 80.14, "prefill_ms": 3267.36, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 44.07, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 25542.16468800223, "stream_ttft_ms": 3267.364542996802, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 28810.36}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27647.69, "decode_timing": "stream estimate", "decode_tps": 74.04, "prefill_ms": 3258.53, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 44.19, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 27647.68545199695, "stream_ttft_ms": 3258.528432001185, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 30906.95}
+prefill_tps_mean=44.13 min=44.07 max=44.19
+decode_tps_mean=77.09 min=74.04 max=80.14
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1609.91, "decode_timing": "stream estimate", "decode_tps": 78.89, "prefill_ms": 3373.14, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2413.18, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1609.9149999972724, "stream_ttft_ms": 3373.1378370030143, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 4983.93}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1403.05, "decode_timing": "stream estimate", "decode_tps": 90.52, "prefill_ms": 3360.83, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2422.02, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1403.0517640021571, "stream_ttft_ms": 3360.8323829976143, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 4764.6}
+prefill_tps_mean=2417.60 min=2413.18 max=2422.02
+decode_tps_mean=84.70 min=78.89 max=90.52
+Benchmark finished: 2026-12-02T08:23:01+00:00
+
+------- COMPARISON fair n=2@2048 after upstream rebase + native rebuild + hit-d2d -------
+workload                            stock   clockpm  prior-rs   now     vs stock
+short decode tok/s                  77.11    76.52    74.02     77.09    +0.0%
+short prefill tok/s                 36.14    37.73    37.56     44.13   +22.1%  (hit-d2d; TTFT~3.26s)
+long prefill tok/s                2060.34  2068.69  2072.61   2417.60  +17.3%  (hit-d2d)
+long decode tok/s                   80.16    90.86    86.87     84.70    +5.7%
+notes: Matched stock short decode. Prefill gains from --moe-prefill-hit-d2d + warm cache.
+       Interactive sparse TTFT still ~0.14–0.17s. Upstream #916 cpu-moe expert-split now in .so.
+
+======= NVIDIA_RS long-decode diagnosis + SPARSE tune 2026-12-02T0843Z =======
+driver=nvidia_rs; FreeToken HEAD=e62593d; hit-d2d; moe_cache=5156; MTP steps=3
+
+Why "~6% long decode loss" vs ClockPM 90.86:
+  ClockPM n=8:  [81.13, 92.38, 90.39, 90.26, 92.90, 93.11, 93.84, 92.85] mean=90.86 (tight cluster)
+  prior-rs n=8: [69.96..92.80] mean=86.87
+  fair n=2:     78.89 / 90.52 mean=84.70  (one low sample)
+  this n=8:     [81.13, 76.35, 87.16, 90.87, 69.85, 80.74, 91.60, 90.95] mean=83.58
+  Ceiling unchanged (peaks 90–93). Mean drop = more low outliers, not a lower plateau.
+  Long-context accept_len is HIGHER (~2.7–3.8) than short (~1.9–2.6); slow samples are
+  slower verify steps (attn@8k / MoE), not MTP reject storms. Journal gen_tps after
+  prefill is interval-polluted (idle gap) — use stream decode_span only.
+  vs stock 80.16 we are still ahead (+4–8%).
+
+SPARSE threshold (E=512, top_k=10); systemd drop-in FREETOKEN_SPARSE_PREFILL_MAX_TOKENS:
+  unique≈85% by T=96, but sparse still << full because LRU reuses across tokens.
+  Empirical cliff: T<=SPARSE ~0.2–0.8s TTFT; T>SPARSE ~3.3s (full 46.8GiB materialize).
+  SPARSE=32:  tuner 144tok TTFT~3.26s (FULL); interactive Hi~0.15s
+  SPARSE=96:  covers to ~84tok; tuner still FULL; long decode n=4 mean=86.76
+  SPARSE=160: tuner TTFT~0.6–1.8s; short prefill tps 44→198; long decode n=4 mean=86.91
+               (max 93.54). Live now.
+
+MTP chase: short decode is accept-bound (~2.0 → ~70 t/s; ~2.5 → ~85). Long already
+  accepts well; next MTP lever is steps 2 vs 3 / draft quality for SHORT decode, not long.
+
+------- COMPARISON -------
+workload                            stock   clockpm  prior-rs  n8-now   sparse160
+short decode tok/s                  77.11    76.52    74.02     72.81    73.58†
+short prefill tok/s                 36.14    37.73    37.56     44.14   198.43†
+long prefill tok/s                2060.34  2068.69  2072.61   2402.36  2285.04
+long decode tok/s                   80.16    90.86    86.87     83.58    86.91†
+† sparse160 short/long are n=4@256 / n=4@128; n8-now was n=8@2048/128 before SPARSE bump.
+
+======= MTP draft/steps/MoE-stats ladder 2026-12-02T0927Z =======
+SPARSE=160; hit-d2d; moe_cache=5156; draft=mtp-q2_0.gguf (Strata mtp.*)
+
+1) Draft Q8 A/B: FAIL — unsloth shared-Q8_0 has blk.48.* (llama.cpp nextn), FreeToken
+   requires Strata pack with mtp.* tensors. Only mtp-q2_0.gguf available for this target.
+   Downloaded Q8 to /srv/models/unsloth/.../MTP/ for reference; symlink restored but unused.
+
+2) speculative-num-steps sweep (q2_0, n=8@2048/128, temp=0.8):
+   steps | short decode | short accept | long decode
+       2 |   83.38       | ~2.03        | 81.29
+       3 |   76.68       | ~2.22        | 91.81
+       4 |   69.38       | ~2.33        | 95.20
+   Winner for short/interactive: steps=2 (+9% vs k=3, beats stock 77.11 / ClockPM 76.52).
+   Long prefers k=3/4 (accept higher at long context; k=4 drafts more waste on short).
+
+3) moe-collect-stats (steps=2): warm hit~85–88% (mean 79% incl. cold), miss/layer-step~4.9,
+   fetch~1.15 cpu~3.7 → hybrid ~24% PCIe of misses, healthy. No retune of hybrid-max-fetch.
+
+4) temp=0 ceiling (steps=2, n=4@512): mean=88.35 min=81.86 max=93.88 — greedy helps accept.
+
+LIVE: --speculative-num-steps 2, mtp-q2_0, SPARSE=160, no moe-collect-stats.
+Token-map not run (would shrink moe_cache under --moe-cache-auto).
+
+------- COMPARISON -------
+workload                 stock  clockpm  k=3     k=2(live)  k=4
+short decode tok/s       77.11   76.52   76.68    83.38      69.38
+long decode tok/s        80.16   90.86   91.81    81.29      95.20
+
+==============================================================================
+Benchmark started: 2026-12-04T15:26:31+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=GPU 0 only; nvidia_rs v0.2.0 37d716a gsp_abi=620 driver_version=580.178.04; GPU 1 idle  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26822.18, "decode_timing": "stream estimate", "decode_tps": 76.32, "prefill_ms": 1353.18, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 106.42, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 26822.179134003818, "stream_ttft_ms": 1353.1758809986059, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 28176.05}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27113.33, "decode_timing": "stream estimate", "decode_tps": 75.5, "prefill_ms": 17859.97, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 8.06, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 27113.331505999668, "stream_ttft_ms": 17859.968033997575, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 44974.03}
+prefill_tps_mean=57.24 min=8.06 max=106.42
+decode_tps_mean=75.91 min=75.50 max=76.32
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1548.89, "decode_timing": "stream estimate", "decode_tps": 81.99, "prefill_ms": 3338.63, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2438.13, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1548.8948909915052, "stream_ttft_ms": 3338.6272770003416, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 4888.39}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1371.89, "decode_timing": "stream estimate", "decode_tps": 92.57, "prefill_ms": 3340.04, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2437.09, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1371.892183989985, "stream_ttft_ms": 3340.0437160162255, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 4712.64}
+prefill_tps_mean=2437.61 min=2437.09 max=2438.13
+decode_tps_mean=87.28 min=81.99 max=92.57
+Benchmark finished: 2026-12-04T15:27:53+00:00

@@ -6,6 +6,7 @@ These rules apply to every agent and subagent working in this directory. Put the
 
 - `docs/KERNEL_COMPAT.md` — kernel-version compat guards (read when a `kernel-open` build breaks on a removed kernel symbol or before adding a version guard).
 - `docs/PARITY_AND_UNLOCKS.md` — parity/unlock status vs stock 580.178.04 (read before claiming any parity).
+- `docs/FREETOKEN_BENCH.md` — live A/B benchmark procedure (FreeToken on `rog`); run after every build that passes all 31 `validate_all.sh` gates. Results live in `benchmarks/nvdriver-ab-results.txt`.
 
 ---
 

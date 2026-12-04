@@ -1,0 +1,8 @@
+FreeToken MTP3 coding prompts; GPU0 only; reasoning enabled; cache flush before every request. Sampling: temperature=1.0, top_p=.95, top_k=20, min_p=0, presence_penalty=0, repetition_penalty=1, reasoning_effort=xhigh.
+Started 2026-11-16T01:33:50.610723+00:00
+
+python-cache: decode=65.72787919342886 tok/s prefill=29.069493478226722 tok/s elapsed=11.564s completion_tokens=512 draft_n=666 draft_n_accepted=289 finish=None
+bug-fix: decode=69.51660706467246 tok/s prefill=45.08200156977558 tok/s elapsed=11.195s completion_tokens=512 draft_n=633 draft_n_accepted=301 finish=None
+typescript-parser: decode=63.70082827974238 tok/s prefill=31.171633695285355 tok/s elapsed=11.814s completion_tokens=512 draft_n=711 draft_n_accepted=275 finish=None
+
+Median decode tok/s=65.72787919342886; median prefill tok/s=31.171633695285355

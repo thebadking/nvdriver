@@ -1,0 +1,273 @@
+
+==============================================================================
+Benchmark started: 2026-11-15T00:39:09+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+GPU allocation must be recorded by the operator; request flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"completion_tokens": 2048, "decode_ms": 27836.54, "decode_timing": "stream estimate", "decode_tps": 73.54, "prefill_ms": 3851.07, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.39, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 27836.544891935773, "stream_ttft_ms": 3851.067755022086, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31688.38}
+{"completion_tokens": 2048, "decode_ms": 27617.08, "decode_timing": "stream estimate", "decode_tps": 74.12, "prefill_ms": 3769.04, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 38.21, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 27617.076901020482, "stream_ttft_ms": 3769.037712016143, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31386.82}
+prefill_tps_mean=37.80 min=37.39 max=38.21
+decode_tps_mean=73.83 min=73.54 max=74.12
+
+WORKLOAD: long prefill / 64 repeated paragraphs / 128-token generation
+prompt_chars=14655 prompt_words=1920 prompt_sha256=101a716995f56dbadf91aded877592908efd37aa672c6b06f9d079c8e55a9747
+{"completion_tokens": 128, "decode_ms": 2251.65, "decode_timing": "stream estimate", "decode_tps": 56.4, "prefill_ms": 3858.86, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 613.65, "prompt_tokens": 2368, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 2251.6452899435535, "stream_ttft_ms": 3858.8631390593946, "usage": {"completion_tokens": 128, "prompt_tokens": 2368, "total_tokens": 2496}}, "wall_ms": 6111.38}
+{"completion_tokens": 128, "decode_ms": 2183.85, "decode_timing": "stream estimate", "decode_tps": 58.15, "prefill_ms": 3773.47, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 627.54, "prompt_tokens": 2368, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 2183.8477050187066, "stream_ttft_ms": 3773.4723309986293, "usage": {"completion_tokens": 128, "prompt_tokens": 2368, "total_tokens": 2496}}, "wall_ms": 5958.04}
+prefill_tps_mean=620.60 min=613.65 max=627.54
+decode_tps_mean=57.27 min=56.40 max=58.15
+Benchmark finished: 2026-11-15T00:40:24+00:00
+
+==============================================================================
+Benchmark started: 2026-11-15T00:41:41+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+GPU allocation must be recorded by the operator; request flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"completion_tokens": 2048, "decode_ms": 28913.67, "decode_timing": "stream estimate", "decode_tps": 70.8, "prefill_ms": 3782.88, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 38.07, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 28913.67248003371, "stream_ttft_ms": 3782.876609941013, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32697.28}
+{"completion_tokens": 2048, "decode_ms": 28326.95, "decode_timing": "stream estimate", "decode_tps": 72.26, "prefill_ms": 3759.35, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 38.3, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 28326.951460097916, "stream_ttft_ms": 3759.3477809568867, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 32086.55}
+prefill_tps_mean=38.19 min=38.07 max=38.30
+decode_tps_mean=71.53 min=70.80 max=72.26
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"completion_tokens": 128, "decode_ms": 2415.31, "decode_timing": "stream estimate", "decode_tps": 52.58, "prefill_ms": 3855.76, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2111.13, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 2415.3139289701357, "stream_ttft_ms": 3855.760880978778, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 6271.82}
+{"completion_tokens": 128, "decode_ms": 1915.72, "decode_timing": "stream estimate", "decode_tps": 66.29, "prefill_ms": 3790.63, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2147.4, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1915.7155819702893, "stream_ttft_ms": 3790.6262290198356, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5707.31}
+prefill_tps_mean=2129.27 min=2111.13 max=2147.40
+decode_tps_mean=59.44 min=52.58 max=66.29
+Benchmark finished: 2026-11-15T00:42:58+00:00
+
+NOTE: Runs before explicit /v1/cache/flush are retained but may have prefix-cache hits; use subsequent flushed runs for cold-prefill comparisons.
+
+==============================================================================
+Benchmark started: 2026-11-15T00:43:45+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+GPU allocation must be recorded by the operator; request flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27683.15, "decode_timing": "stream estimate", "decode_tps": 73.94, "prefill_ms": 3796.67, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.93, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 27683.14736802131, "stream_ttft_ms": 3796.666325069964, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31480.56}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28121.15, "decode_timing": "stream estimate", "decode_tps": 72.79, "prefill_ms": 3799.12, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 37.9, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 28121.14952004049, "stream_ttft_ms": 3799.1203559795395, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31920.97}
+prefill_tps_mean=37.91 min=37.90 max=37.93
+decode_tps_mean=73.37 min=72.79 max=73.94
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 2229.8, "decode_timing": "stream estimate", "decode_tps": 56.96, "prefill_ms": 3873.09, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2101.68, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 2229.801357956603, "stream_ttft_ms": 3873.0940280947834, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 6103.61}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1970.14, "decode_timing": "stream estimate", "decode_tps": 64.46, "prefill_ms": 3875.9, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2100.16, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1970.1449400745332, "stream_ttft_ms": 3875.8960280101746, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5846.79}
+prefill_tps_mean=2100.92 min=2100.16 max=2101.68
+decode_tps_mean=60.71 min=56.96 max=64.46
+Benchmark finished: 2026-11-15T00:45:01+00:00
+GPU allocation for the FreeToken runs above: GPU 0 only; GPU 1 remained idle.
+
+==============================================================================
+Benchmark started: 2026-11-15T00:59:41+00:00
+backend=llama-cpp  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S | llama.cpp 1.0.0 b1b770d
+gpu_allocation=GPU 0 only (CUDA_VISIBLE_DEVICES=0)  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+
+==============================================================================
+Benchmark started: 2026-11-15T01:01:38+00:00
+backend=llama-cpp  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S | llama.cpp 1.0.0 b1b770d
+gpu_allocation=GPU 0 only (CUDA_VISIBLE_DEVICES=0)  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"slots": [{"id": 0, "result": {"id_slot": 0, "n_erased": 0}}, {"id": 1, "result": {"id_slot": 1, "n_erased": 0}}, {"id": 2, "result": {"id_slot": 2, "n_erased": 0}}, {"id": 3, "result": {"id_slot": 3, "n_erased": 0}}], "status": "ok"}, "completion_tokens": 2048, "decode_ms": 107647.4, "decode_timing": "server", "decode_tps": 19.02, "prefill_ms": 26463.89, "prefill_timing": "server", "prefill_tps": 5.44, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"cache_n": 0, "predicted_ms": 107647.396, "predicted_n": 2048, "predicted_per_second": 19.01578743251718, "predicted_per_token_ms": 52.587882755251584, "prompt_ms": 26463.887, "prompt_n": 144, "prompt_per_second": 5.441377527042796, "prompt_per_token_ms": 183.77699305555555}, "wall_ms": 134137.61}
+{"cache_flush": {"slots": [{"id": 0, "result": {"id_slot": 0, "n_erased": 2191}}, {"id": 1, "result": {"id_slot": 1, "n_erased": 0}}, {"id": 2, "result": {"id_slot": 2, "n_erased": 0}}, {"id": 3, "result": {"id_slot": 3, "n_erased": 0}}], "status": "ok"}, "completion_tokens": 2048, "decode_ms": 93741.49, "decode_timing": "server", "decode_tps": 21.84, "prefill_ms": 5543.65, "prefill_timing": "server", "prefill_tps": 25.98, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"cache_n": 0, "predicted_ms": 93741.487, "predicted_n": 2048, "predicted_per_second": 21.836649550908025, "predicted_per_token_ms": 45.794571079628724, "prompt_ms": 5543.651, "prompt_n": 144, "prompt_per_second": 25.975661166260288, "prompt_per_token_ms": 38.49757638888889}, "wall_ms": 99294.3}
+prefill_tps_mean=15.71 min=5.44 max=25.98
+decode_tps_mean=20.43 min=19.02 max=21.84
+
+NOTE: The two llama.cpp samples without --moe-cache-mib are excluded; MoE cache tuning is required for the intended baseline. The 8K no-cache request was cancelled.
+
+LLAMA.CPP SINGLE-GPU MOE CACHE TUNING
+revision=b1b770d v1.0.0  gpu=0  CUDA_VISIBLE_DEVICES=0
+1/6 4736 MiB, share 0: 20.8 t/s
+2/6 4736 MiB, share 0.5: 23.0 t/s
+3/6 4736 MiB, share 0.95: 26.1 t/s
+4/6 14336 MiB, share 0: 26.6 t/s
+5/6 14336 MiB, share 0.5: 26.9 t/s
+6/6 14336 MiB, share 0.95: 29.5 t/s
+`Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf`: 47962 MiB of experts, CUDA0 23840 MiB free, cache up to 17581 MiB
+
+| cache MiB | share | t/s | hits |
+|---:|---:|---:|---:|
+| 4736 | 0 | 20.8 | 75% |
+| 4736 | 0.5 | 23.0 | 72% |
+| 4736 | 0.95 | 26.1 | 67% |
+| 14336 | 0 | 26.6 | 92% |
+| 14336 | 0.5 | 26.9 | 92% |
+| 14336 | 0.95 | 29.5 | 91% |
+
+machine: uploads 15.1 GiB/s, CPU 236.2 GiB/s, CPU part 0.00 ms, overlap 0.0 ms/GiB, rest 32.81 ms per token, fit within 2.6%
+
+predicted t/s, warm cache:
+| cache MiB | 0 | 0.5 | 0.8 | 0.9 | 0.95 | 0.98 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2368 | 18.4 | 22.3 | 25.8 | **27.2** | 28.0 | 28.5 |
+| 4736 | 21.5 | 24.6 | 27.2 | **28.3** | 28.8 | 29.2 |
+| 9536 | 25.8 | 27.6 | **28.9** | 29.4 | 29.7 | 29.9 |
+| 14336 | 28.0 | **29.0** | 29.7 | 30.0 | 30.1 | 30.2 |
+| 17536 | **28.9** | 29.5 | 30.0 | 30.2 | 30.2 | 30.3 |
+
+recommended: `--moe-cache-mib 17536 --moe-cache-cpu-share 0` (28.9 t/s)
+
+LLAMA.CPP ONE-GPU BENCHMARK AFTER SINGLE-GPU MOE TUNING
+revision=b1b770d v1.0.0  gpu=0  CUDA_VISIBLE_DEVICES=0  --moe-cache-mib=17536  --moe-cache-cpu-share=0  context=32768
+
+==============================================================================
+Benchmark started: 2026-11-15T01:31:11+00:00
+backend=llama-cpp  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S | llama.cpp 1.0.0 b1b770d | cache 17536 MiB, share 0
+gpu_allocation=GPU 0 only (CUDA_VISIBLE_DEVICES=0)  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"slots": [{"id": 0, "result": {"id_slot": 0, "n_erased": 0}}, {"id": 1, "result": {"id_slot": 1, "n_erased": 0}}, {"id": 2, "result": {"id_slot": 2, "n_erased": 0}}, {"id": 3, "result": {"id_slot": 3, "n_erased": 0}}], "status": "ok"}, "completion_tokens": 2048, "decode_ms": 58101.01, "decode_timing": "server", "decode_tps": 35.23, "prefill_ms": 24227.77, "prefill_timing": "server", "prefill_tps": 5.94, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"cache_n": 0, "predicted_ms": 58101.015, "predicted_n": 2048, "predicted_per_second": 35.2317425091455, "predicted_per_token_ms": 28.383495359062042, "prompt_ms": 24227.77, "prompt_n": 144, "prompt_per_second": 5.943592827569356, "prompt_per_token_ms": 168.24840277777778}, "wall_ms": 82350.49}
+{"cache_flush": {"slots": [{"id": 0, "result": {"id_slot": 0, "n_erased": 2191}}, {"id": 1, "result": {"id_slot": 1, "n_erased": 0}}, {"id": 2, "result": {"id_slot": 2, "n_erased": 0}}, {"id": 3, "result": {"id_slot": 3, "n_erased": 0}}], "status": "ok"}, "completion_tokens": 2048, "decode_ms": 48442.22, "decode_timing": "server", "decode_tps": 42.26, "prefill_ms": 2146.91, "prefill_timing": "server", "prefill_tps": 67.07, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"cache_n": 0, "predicted_ms": 48442.216, "predicted_n": 2048, "predicted_per_second": 42.2565309563873, "predicted_per_token_ms": 23.664980947728385, "prompt_ms": 2146.91, "prompt_n": 144, "prompt_per_second": 67.0731423301396, "prompt_per_token_ms": 14.909097222222222}, "wall_ms": 50594.51}
+prefill_tps_mean=36.50 min=5.94 max=67.07
+decode_tps_mean=38.74 min=35.23 max=42.26
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"slots": [{"id": 0, "result": {"id_slot": 0, "n_erased": 0}}, {"id": 1, "result": {"id_slot": 1, "n_erased": 2191}}, {"id": 2, "result": {"id_slot": 2, "n_erased": 0}}, {"id": 3, "result": {"id_slot": 3, "n_erased": 0}}], "status": "ok"}, "completion_tokens": 128, "decode_ms": 2527.39, "decode_timing": "server", "decode_tps": 50.25, "prefill_ms": 73576.06, "prefill_timing": "server", "prefill_tps": 110.63, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"cache_n": 0, "predicted_ms": 2527.388, "predicted_n": 128, "predicted_per_second": 50.249506605238295, "predicted_per_token_ms": 19.900692913385825, "prompt_ms": 73576.058, "prompt_n": 8140, "prompt_per_second": 110.6338151467696, "prompt_per_token_ms": 9.038827764127765}, "wall_ms": 76125.49}
+{"cache_flush": {"slots": [{"id": 0, "result": {"id_slot": 0, "n_erased": 0}}, {"id": 1, "result": {"id_slot": 1, "n_erased": 0}}, {"id": 2, "result": {"id_slot": 2, "n_erased": 8267}}, {"id": 3, "result": {"id_slot": 3, "n_erased": 0}}], "status": "ok"}, "completion_tokens": 128, "decode_ms": 2228.37, "decode_timing": "server", "decode_tps": 56.99, "prefill_ms": 54724.79, "prefill_timing": "server", "prefill_tps": 148.74, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"cache_n": 0, "predicted_ms": 2228.366, "predicted_n": 128, "predicted_per_second": 56.99243302042842, "predicted_per_token_ms": 17.54618897637795, "prompt_ms": 54724.788, "prompt_n": 8140, "prompt_per_second": 148.7442948157241, "prompt_per_token_ms": 6.722946928746929}, "wall_ms": 56982.39}
+prefill_tps_mean=129.69 min=110.63 max=148.74
+decode_tps_mean=53.62 min=50.25 max=56.99
+Benchmark finished: 2026-11-15T01:35:38+00:00
+
+STRATA ONE-GPU STANDARD BENCHMARK
+Strata Terminal 0.2.13.1 / engine 0.1.59; GPU 0 only; Qwen3.8-Flash-Next IQ3_S; context=32k; vision off; MTP/drafting off; tuning off; existing model path; no other inference engine active.
+hashing model file 1/2: Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+hashing model file 2/2: Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00002-of-00002.gguf
+[1/22] warmup (up to 128 tokens)
+    truncated: prompt 45.877172 tok/s, decode 53.662013 tok/s, first token 1.650387 s
+[2/22] performance-short-r1 (up to 512 tokens)
+    completed: prompt 75.254105 tok/s, decode 58.894231 tok/s, first token 1.035424 s
+[3/22] performance-prompt-4k-r1 (up to 512 tokens)
+    truncated: prompt 416.319141 tok/s, decode 58.836373 tok/s, first token 9.848519 s
+[4/22] performance-prompt-16k-r1 (up to 512 tokens)
+    truncated: prompt 750.970391 tok/s, decode 68.272128 tok/s, first token 21.843801 s
+[5/22] performance-short-r2 (up to 512 tokens)
+    completed: prompt 38.861411 tok/s, decode 60.039293 tok/s, first token 1.99684 s
+[6/22] performance-prompt-4k-r2 (up to 512 tokens)
+    truncated: prompt 416.242932 tok/s, decode 62.309087 tok/s, first token 9.84885 s
+[7/22] performance-prompt-16k-r2 (up to 512 tokens)
+    truncated: prompt 747.609402 tok/s, decode 66.614624 tok/s, first token 21.941927 s
+[8/22] performance-short-r3 (up to 512 tokens)
+    truncated: prompt 41.671177 tok/s, decode 58.281161 tok/s, first token 1.860907 s
+[9/22] performance-prompt-4k-r3 (up to 512 tokens)
+    truncated: prompt 404.954835 tok/s, decode 58.835697 tok/s, first token 10.125427 s
+[10/22] performance-prompt-16k-r3 (up to 512 tokens)
+    truncated: prompt 750.925654 tok/s, decode 65.338625 tok/s, first token 21.844295 s
+[11/22] sanity-I1 (up to 2048 tokens)
+    completed: prompt 36.58591 tok/s, decode 46.979462 tok/s, first token 2.254667 s
+[12/22] sanity-I2 (up to 2048 tokens)
+    completed: prompt 51.587757 tok/s, decode 47.297297 tok/s, first token 1.756723 s
+[13/22] sanity-I3 (up to 2048 tokens)
+    completed: prompt 82.524272 tok/s, decode 59.840911 tok/s, first token 1.041854 s
+[14/22] sanity-I4 (up to 2048 tokens)
+    completed: prompt 83.53924 tok/s, decode 79.638009 tok/s, first token 0.861867 s
+[15/22] sanity-R1 (up to 2048 tokens)
+    completed: prompt 460.281189 tok/s, decode 63.416156 tok/s, first token 8.905822 s
+[16/22] sanity-R2 (up to 2048 tokens)
+    completed: prompt 478.223241 tok/s, decode 73.642559 tok/s, first token 8.564786 s
+[17/22] sanity-R3 (up to 2048 tokens)
+    completed: prompt 791.022651 tok/s, decode 77.637925 tok/s, first token 20.733882 s
+[18/22] sanity-R4 (up to 2048 tokens)
+    completed: prompt 771.926189 tok/s, decode 55.909148 tok/s, first token 21.256393 s
+[19/22] sanity-T1 (up to 2048 tokens)
+    completed: prompt 90.037677 tok/s, decode 57.880254 tok/s, first token 3.624818 s
+[20/22] sanity-T2 (up to 2048 tokens)
+    completed: prompt 116.932528 tok/s, decode 53.074882 tok/s, first token 2.877737 s
+[21/22] sanity-T3 (up to 2048 tokens)
+    completed: prompt 130.680131 tok/s, decode 63.75518 tok/s, first token 2.706185 s
+[22/22] sanity-T4 (up to 2048 tokens)
+    completed: prompt 136.511899 tok/s, decode 63.965885 tok/s, first token 2.495828 s
+Strata standard benchmark (strata-qwen38-thinking-v1-draft.1)
+Status: complete. 21 of 21 required requests finished, 0 failed, 0 skipped. Time after the model loaded: 4 min 27 s.
+Machine: NVIDIA GeForce RTX 3090 Ti; AMD Ryzen 9 5900X 12-Core Processor; 63 GB RAM; Ubuntu 24.04.4 LTS 6.8.0-147-generic.
+Model: qwen3.8-flash-next-iq3_s, IQ3_S, context 32768; engine 0.1.59; track custom.
+
+Speed (median, min-max, n; the engine's own prompt and decode timings, the client's first-token time):
+  Case        Prompt tok/s             Decode tok/s          TTFT s                   Total s               Capped
+  short       n/a                      58.9 (58.3-60.0) n=3  1.86 (1.04-2.00) n=3     8.3 (6.8-10.6) n=3    1/3
+  prompt-4k   416.2 (405.0-416.3) n=3  58.8 (58.8-62.3) n=3  9.85 (9.85-10.13) n=3    18.5 (18.1-18.8) n=3  3/3
+  prompt-16k  750.9 (747.6-751.0) n=3  66.6 (65.3-68.3) n=3  21.84 (21.84-21.94) n=3  29.6 (29.3-29.7) n=3  3/3
+  short is a prompt of about 80 tokens: its prompt rate is dominated by the fixed cost of a request, so it is not shown; read prompt speed from prompt-4k and prompt-16k.
+  Capped = requests that reached the 512-token cap, reasoning and answer together. A capped request's total time is the time to the cap, not to an answer, and it has no first-answer time when it was still reasoning.
+
+Sanity checks: 12 of 12 passed (instruction 4/4, retrieval 4/4, tool calls 4/4).
+
+Report: /home/dre/benchmarks/strata-standard-one-gpu/README.md
+Result: /home/dre/benchmarks/strata-standard-one-gpu/results.json
+
+================================================================================
+MATCHED ONE-GPU STANDARD-V1 ADAPTED SUITES (reasoning off)
+Date: 2026-11-15
+Model: Qwen3.8-Flash-Next GSQ-RCO IQ3_S (same two GGUF shards)
+GPU allocation: GPU 0 only; GPU 1 idle for all three runs.
+Workload: same frozen Strata standard-v1 requests (warmup + 9 performance + 12 sanity); identical chat messages, seeds and sampling (temperature 1.0, top_p 0.95, top_k 20, min_p 0, repetition penalty 1); chat_template_kwargs enable_thinking=false; max context 32K for Strata/llama.cpp. No concurrency stage.
+Cache: llama.cpp slot erase succeeded before each request; FreeToken /v1/cache/flush returned status=ok before each; Strata exposed no flush endpoint, but each request reported cached_tokens=0. All three reported/verified zero reused prompt tokens where exposed.
+
+PERFORMANCE MEDIANS (three samples; engine-reported prompt/decode rates):
+Engine                   4K prefill      4K decode      16K prefill     16K decode
+FreeToken                1046.8 tok/s    62.3 tok/s     2106.3 tok/s    63.1 tok/s
+Strata                   397.7 tok/s     63.4 tok/s     741.3 tok/s     67.8 tok/s
+llama.cpp 1.0.0 tuned    64.2 tok/s      15.4 tok/s     98.6 tok/s      15.9 tok/s
+
+Short (about 37 tokens) prompt/decode medians: FreeToken 9.8/63.7 tok/s; Strata 77.5/60.1 tok/s; llama.cpp 8.1/27.0 tok/s. Short-prompt prefill is dominated by fixed request overhead; use the 4K/16K rates for prefill comparisons.
+
+Sanity checks passed: Strata 11/12, FreeToken 11/12, llama.cpp 9/12. These are response correctness checks, not speed samples; failures are retained in the detailed reports.
+
+Detailed adapted reports (frozen prompts + shared generic OpenAI request runner; not official Strata-format reports):
+- Strata reasoning-off: /home/dre/benchmarks/strata-suite-strata-one-gpu-reasoning-off.txt
+- FreeToken direct engine timings: /home/dre/benchmarks/strata-suite-freetoken-one-gpu-reasoning-off-engine-timings.txt
+- llama.cpp tuned reasoning-off: /home/dre/benchmarks/strata-suite-llama-one-gpu-reasoning-off.txt
+- Adapter: /home/dre/benchmarks/run-strata-suite-adapted.py
+The initial FreeToken reasoning-off report without the timing flag is retained separately; use the direct-timing report above. The interrupted reasoning-on llama run is excluded.
+1/6 4736 MiB, share 0: 20.4 t/s
+2/6 4736 MiB, share 0.5: 20.6 t/s
+3/6 4736 MiB, share 0.95: 23.5 t/s
+4/6 14336 MiB, share 0: 25.4 t/s
+5/6 14336 MiB, share 0.5: 26.2 t/s
+6/6 14336 MiB, share 0.95: 28.5 t/s
+`Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf`: 47962 MiB of experts, CUDA0 23840 MiB free, cache up to 20325 MiB
+
+| cache MiB | share | t/s | hits |
+|---:|---:|---:|---:|
+| 4736 | 0 | 20.4 | 73% |
+| 4736 | 0.5 | 20.6 | 68% |
+| 4736 | 0.95 | 23.5 | 65% |
+| 14336 | 0 | 25.4 | 93% |
+| 14336 | 0.5 | 26.2 | 92% |
+| 14336 | 0.95 | 28.5 | 90% |
+
+machine: uploads 15.7 GiB/s, CPU 63.0 GiB/s, CPU part 0.00 ms, overlap 14.1 ms/GiB, rest 33.72 ms per token, fit within 4.8%
+
+predicted t/s, warm cache:
+| cache MiB | 0 | 0.5 | 0.8 | 0.9 | 0.95 | 0.98 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 2368 | 18.1 | 19.9 | 22.5 | **23.5** | 24.0 | 24.3 |
+| 4736 | 21.1 | 22.4 | 24.5 | **25.3** | 25.7 | 25.9 |
+| 9536 | 25.1 | 25.8 | **27.0** | 27.5 | 27.7 | 27.9 |
+| 14336 | 27.2 | **27.7** | 28.4 | 28.6 | 28.7 | 28.8 |
+| 19136 | **28.4** | 28.7 | 29.0 | 29.1 | 29.2 | 29.2 |
+| 20288 | **28.6** | 28.8 | 29.1 | 29.2 | 29.3 | 29.3 |
+
+recommended: `--moe-cache-mib 20288 --moe-cache-cpu-share 0` (28.6 t/s)
+
+
+MATCHED DUAL-GPU LLAMA.CPP PERFORMANCE (reasoning off)
+Date: 2026-11-15; same model, frozen Strata standard-v1 prompts, 3 samples per prompt size; both GPUs; tuned --moe-cache-mib 20288 --moe-cache-cpu-share 0. Warmup before measurements; llama.cpp KV slots erased before each request; cached_tokens=0.
+Median engine-reported tok/s (prefill/decode): 4K 62.9/17.9; 16K 97.8/18.3. Short (~37 token) 9.2/26.8 (short prefill dominated by request overhead). Performance-only suite: 9 requests plus warmup, all reached 512-token output cap.
+Detailed raw report: /home/dre/benchmarks/strata-suite-llama-dual-gpu-reasoning-off-warmup.txt
