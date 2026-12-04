@@ -3078,7 +3078,7 @@ pub fn bus_info_v1(gpu_id: u32, params: &[u8], nested: &mut [u8]) -> NvStatus {
 
 /// 0x20801303 `NV2080_CTRL_CMD_FB_GET_INFO_V2` (`_nv057667rm`, 1028 bytes).
 pub fn fb_info_v2(bars: &PciBars, allocated_vram_bytes: u64, params: &mut [u8]) -> NvStatus {
-    fb_info_v2_with_usable(bars, 0, allocated_vram_bytes, params)
+    fb_info_v2_with_heap(bars, 0, 0, allocated_vram_bytes, params)
 }
 
 /// 0x20801303 `NV2080_CTRL_CMD_FB_GET_INFO_V2` with explicit hardware-detected VRAM size
@@ -3086,6 +3086,20 @@ pub fn fb_info_v2(bars: &PciBars, allocated_vram_bytes: u64, params: &mut [u8]) 
 pub fn fb_info_v2_with_usable(
     bars: &PciBars,
     usable_vram_bytes: u64,
+    allocated_vram_bytes: u64,
+    params: &mut [u8],
+) -> NvStatus {
+    fb_info_v2_with_heap(bars, usable_vram_bytes, 0, allocated_vram_bytes, params)
+}
+
+/// Same as [`fb_info_v2_with_usable`], with an explicit client-heap size for split-RM.
+///
+/// When `client_heap_bytes` is at least 1 MiB (GA10x user heap `[heap_base, client_last]`),
+/// HEAP_SIZE / HEAP_FREE use that range instead of the GV100 `RAM - 0x44780 KiB` fallback.
+pub fn fb_info_v2_with_heap(
+    bars: &PciBars,
+    usable_vram_bytes: u64,
+    client_heap_bytes: u64,
     allocated_vram_bytes: u64,
     params: &mut [u8],
 ) -> NvStatus {
@@ -3100,7 +3114,11 @@ pub fn fb_info_v2_with_usable(
     } else {
         0x200_0000 // 32 GiB in KiB
     };
-    let heap_kib = ram_kib.saturating_sub(0x4_4780);
+    let heap_kib = if client_heap_bytes >= (1u64 << 20) {
+        (client_heap_bytes >> 10) as u32
+    } else {
+        ram_kib.saturating_sub(0x4_4780)
+    };
     let free_kib = heap_kib.saturating_sub((allocated_vram_bytes >> 10) as u32);
     let bar1_kib = if bars.bar1_size >= (1u64 << 20) {
         (bars.bar1_size >> 10) as u32
@@ -5611,11 +5629,15 @@ impl<const N: usize, A: RmAlloc> Objects for Bound<'_, N, A> {
             ),
             CMD_FB_INFO_V2 => match &gpu.bars {
                 Some(bars) => {
-                    let usable_vram = gpu
-                        .video
-                        .map_or(0, |v| v.last.saturating_add(1).saturating_add(0x2000_0000));
+                    let (usable_vram, client_heap) = match gpu.video {
+                        Some(v) => (
+                            v.last.saturating_add(1).saturating_add(0x2000_0000),
+                            v.last.saturating_add(1).saturating_sub(v.base),
+                        ),
+                        None => (0, 0),
+                    };
                     match self.classes.memory.video_allocated_bytes(entry.gpu_id) {
-                        Ok(used) => fb_info_v2_with_usable(bars, usable_vram, used, params),
+                        Ok(used) => fb_info_v2_with_heap(bars, usable_vram, client_heap, used, params),
                         Err(st) => st,
                     }
                 }

@@ -4,7 +4,23 @@ Written 2026-11-23 UTC for an agent taking over; updated **2026-11-24 07:00 UTC*
 of every step, is preserved unchanged as `reports/HANDOFF-history-through-2026-11-20.md`. This
 file is the current entry point; go to the history file for detail on any item.
 
-## 0. Latest status (2026-12-01 19:46 UTC)
+## 0. Latest status (2026-12-02 00:06 UTC)
+
+- **Configured README bare-metal boot for `nvidia_rs` `v0.2.0` (`37d716a`):** reinstalled kos under `/lib/modules/$(uname -r)/updates/nvdriver/`, restored `/etc/modprobe.d/nvdriver.conf` (`install nvidia /bin/false` + `options nvidia_rs runtime_engines=1 pci_target=* driver_version=610.57.04`), `/etc/modules-load.d/nvdriver.conf`, udev `70-nvdriver.rules`, and masked `nvidia-persistenced`. `gpu_unlock.targets=all` remains on cmdline/initramfs so unlock runs before `nvidia_rs`. Host is currently wedged on live `nvidia_rs`; **user reboot required** for clean first-touch bring-up (README: "boot clean so stock nvidia.ko does not touch the GPU first").
+
+### Previous milestone (2026-12-02 00:05 UTC)
+
+- **`v0.2.0` (`37d716a`) bare-metal Ampere attempt FAILED after GSP-RM came up:** both GA102s bound with `pci_target=*`; GSP firmware fell through to `580.178.04/gsp_ga10x.bin` (620 paths missing); `sysmem flush buffer programmed`; then first `nvidia-smi` hit **Rust panic** in `nv_rs_core::rmapi::gpu::gpu_name_string` (`slice_index_fail` / `rust_begin_unwind`) plus UVM `cmd=0x4b rmStatus=0x10006`. `nvidia-smi` and `nvidia_rs_rt*` stuck **D-state**; `unbind`/`rmmod` hang. Temporary `/etc/modprobe.d/nvdriver.conf` blacklist **removed** so a reboot can reload stock `nvidia`. **Host needs a reboot** to recover GPUs/FreeToken. Stock FreeToken baseline still in `/home/dre/benchmarks/inference-benchmarks-nvdriver-ab.txt`.
+
+### Previous milestone (2026-12-01 23:56 UTC)
+
+- **RETRY bare-metal Ampere FreeToken A/B on QuixiAI `v0.2.0` (`37d716a`) in worktree `/home/dre/nvdriver-v0.2.0`:** prior attempt used stale `origin/master` `846ae90` (20 commits behind tag; missing Drop-in UX / GA10x GSP unify / IOMMU flush). Stock baseline remains in `/home/dre/benchmarks/inference-benchmarks-nvdriver-ab.txt`. Install via `./install.sh` defaults (`runtime_engines=1 pci_target=*`, `BIND_DEV_NODES=1`) + `driver_version=610.57.04` for host CUDA 610 userspace; GSP firmware `580.178.04/gsp_ga10x.bin` already present. Do not re-run `gpu_unlock` while unbound (prior -114; selectors still live).
+
+### Previous milestone (2026-12-01 23:35 UTC)
+
+- **HOST `rog` BARE-METAL Ampere (2× RTX 3090 Ti / GA102) FreeToken A/B vs stock `610.57.04`:** Stock FreeToken baseline captured under active `gpu_unlock` (`ss0=0x88888888`) in `/home/dre/benchmarks/inference-benchmarks-nvdriver-ab.txt` (short decode mean **77.11 tok/s**, long prefill mean **2060.34 tok/s**). Installing `nvidia_rs` next with `gsp_abi=580` + `nvidia-firmware-580-580.178.04` (`gsp_ga10x.bin`). Ampere GSP path previously **untested on physical silicon** — first live attempt on this host. Will stop `freetoken.service`, `./install.sh`, restart FreeToken, rebench same script.
+
+### Previous milestone (2026-12-01 19:46 UTC)
 
 - **PROACTIVE ROUND 2 100% PARITY PORT COMPLETE (`Wave 6 -> Wave 7 -> Wave 8 -> Wave 9`), GROUNDED STRICTLY IN REA (`nv-kernel.o_binary` 580.178.04 + `captures/golden/stock-620.73.04.json`) & VERIFIED WITH FULL VALIDATION GATES (`1,075` `nv-rs-core` tests + `2` `nv-rs-abi` + `1/1` `stock_capture_controls` with **0 open gaps**, `clippy -D warnings`, `IBT=0` & `IBT=1` `make modules` + `check_kernel_module.py` `largest_stack: 1016` / `0` GOT / `0` `memcpy` / `0` SIMD / `0` naked-ret / `0` bare-indirect, `18/18` `test_gate_cases.py`, and QEMU EDU non-IOMMU + `--iommu`):**
   - **Wave 6 (`e83dd0e`):** Live hardware channel teardown (`detach_full`/`gpu_release_full` with `&mut LIVE_ENGINES` on `/dev/nvidiaN` close & PCI remove); 3 kernel hot-unplug/unregister UAF fixes (`rmapi_node.c` `runtime_start_users` drain + `nv_rs_rmapi_mmap` IO lease pin, `hwmon_adapter.c` unregister-before-slot-release); Issue `#18` single-SXM2 GV100 PCE2LCE topology wiring (`nvlink_is_fused_off` + `select_gv100_pce2lce_topology`, reprogrammed after peer discovery); `0x2080_3801` GRMGR hijack fix & `video_memory` reply staging; live BAR0 GV100 FBPA ECC polling (`0x900000 + i*0x4000 + {0x478, 0x480, 0x488}`) feeding `0x2080b400`/`0x2080b402`/`0xc3e10101` (`_nv029277rm` exact 1552 B layout) + `signal_hbm_instability()`, `HbmSession` + `HbmAutoBackoff` integration, truthful telemetry (no fabricated power/InfoROM/non-GV100 short-name), and clean `/proc/driver/nvidia` co-load handling.

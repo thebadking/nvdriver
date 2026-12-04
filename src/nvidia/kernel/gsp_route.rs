@@ -456,6 +456,20 @@ pub(crate) fn pre(
                 return Some(0);
             }
         }
+        // NV2080_CTRL_CMD_FB_GET_INFO_V2: on split-RM the client video heap is kernel-side
+        // (`ga10x_mem` + `memory::video`). GSP-RM's HEAP_FREE (~30 MiB) does not track those
+        // allocations, so cuMemGetInfo / torch.cuda.mem_get_info stay stuck. Fall through to
+        // nvdriver's FB_GET_INFO_V2 (video_allocated_bytes).
+        0x2080_1303 => {
+            trace(
+                b"kernel-side: FB_GET_INFO_V2 (object)\0",
+                object,
+                0,
+                0,
+                0,
+            );
+            return None;
+        }
         // NV2080_CTRL_CMD_GR_GET_INFO: its list is behind a user pointer (nested); GSP-RM gets GR_GET_INFO_V2
         // (0x20801228: count, 58 inline { index, data }, route info at +472; 488 bytes)
         0x2080_1201 if params.len() >= 32 => {
