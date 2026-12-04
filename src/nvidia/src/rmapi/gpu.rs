@@ -5637,7 +5637,9 @@ impl<const N: usize, A: RmAlloc> Objects for Bound<'_, N, A> {
                         None => (0, 0),
                     };
                     match self.classes.memory.video_allocated_bytes(entry.gpu_id) {
-                        Ok(used) => fb_info_v2_with_heap(bars, usable_vram, client_heap, used, params),
+                        Ok(used) => {
+                            fb_info_v2_with_heap(bars, usable_vram, client_heap, used, params)
+                        }
                         Err(st) => st,
                     }
                 }
