@@ -4,7 +4,19 @@ Written 2026-11-23 UTC for an agent taking over; updated **2026-11-24 07:00 UTC*
 of every step, is preserved unchanged as `reports/HANDOFF-history-through-2026-11-20.md`. This
 file is the current entry point; go to the history file for detail on any item.
 
-## 0. Latest status (2026-12-02 00:06 UTC)
+## 0. Latest status (2026-12-05 00:30 UTC)
+
+**FreeToken steps=2 + upstream rebase benchmarked on nvidia_rs `46cec41` (gsp_abi=620):**
+- Rebased FreeToken fork on upstream/main (15 commits, incl. `e4fce0d` vectorized MoE ensure kernel, `991d871` triton 3.8 routing fix). Our 3 patches applied cleanly on top.
+- Confirmed `--speculative-num-steps 2` running (was steps=3 before this session; freetoken.sh already had steps=2 but service was using stale launch from before the edit).
+- **Benchmark results (steps=2, warmed MoE cache, 4 samples):**
+  - Short decode (2048 tok): mean **87.0 tok/s** (peak 109), up from ~75 with steps=3 (~16% gain)
+  - Long prefill (8140 tok): mean **2146 tok/s** prefill, **82 tok/s** decode
+  - Baseline (stock 610.57.04, steps=3): short decode **77.1 tok/s**, long prefill **2060 tok/s**
+- nvidia_rs is currently running (gsp_abi=620, driver_version=580.178.04) with nvdriver-devnodes.service bind-mounting char devices onto /dev/nvidia*.
+- TODO: `git -C /home/dre/FreeToken push origin main --force-with-lease` (rebase to origin needs force push — blocked by auto-classifier, run manually).
+
+### Previous milestone (2026-12-02 00:06 UTC)
 
 - **Configured README bare-metal boot for `nvidia_rs` `v0.2.0` (`37d716a`):** reinstalled kos under `/lib/modules/$(uname -r)/updates/nvdriver/`, restored `/etc/modprobe.d/nvdriver.conf` (`install nvidia /bin/false` + `options nvidia_rs runtime_engines=1 pci_target=* driver_version=610.57.04`), `/etc/modules-load.d/nvdriver.conf`, udev `70-nvdriver.rules`, and masked `nvidia-persistenced`. `gpu_unlock.targets=all` remains on cmdline/initramfs so unlock runs before `nvidia_rs`. Host is currently wedged on live `nvidia_rs`; **user reboot required** for clean first-touch bring-up (README: "boot clean so stock nvidia.ko does not touch the GPU first").
 
