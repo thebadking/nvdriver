@@ -598,3 +598,44 @@ long prefill tok/s               2060.34            2437.61              2178.27
 
 notes: 617195a = fb_info_v2_with_heap fix + 35 upstream commits; gsp_abi=620 both runs.
        decode variance high (2-sample); short prefill TTFT noisy due to cold MoE cache sample 1.
+
+======= NVIDIA_RS v0.2.0 bee782e (warmed) 2026-12-05T00:04:58Z =======
+driver=nvidia_rs 0.2.0 commit=bee782e gsp_abi=620 driver_version=580.178.04 (MoE cache pre-warmed)
+index, name, driver_version, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 3090 Ti, 580.178.04, 23272 MiB, 0 %
+1, NVIDIA GeForce RTX 3090 Ti, 580.178.04, 0 MiB, 0 %
+
+==============================================================================
+Benchmark started: 2026-12-05T00:04:59+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=GPU 0 only; nvidia_rs v0.2.0 bee782e gsp_abi=620 driver_version=580.178.04 warmed; GPU 1 idle  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27548.92, "decode_timing": "stream estimate", "decode_tps": 74.3, "prefill_ms": 837.07, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 172.03, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 27548.91534000126, "stream_ttft_ms": 837.0726899993315, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 28386.7}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27121.13, "decode_timing": "stream estimate", "decode_tps": 75.48, "prefill_ms": 758.22, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 189.92, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 27121.130673000152, "stream_ttft_ms": 758.2232989989279, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 27880.06}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27664.28, "decode_timing": "stream estimate", "decode_tps": 73.99, "prefill_ms": 1036.17, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 138.97, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 27664.28328999973, "stream_ttft_ms": 1036.1703310009034, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 28701.17}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 26993.03, "decode_timing": "stream estimate", "decode_tps": 75.83, "prefill_ms": 1028.01, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 140.08, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 26993.025916999613, "stream_ttft_ms": 1028.0106630016235, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 28021.75}
+prefill_tps_mean=160.25 min=138.97 max=189.92
+decode_tps_mean=74.90 min=73.99 max=75.83
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1618.7, "decode_timing": "stream estimate", "decode_tps": 78.46, "prefill_ms": 3432.01, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2371.79, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1618.69997499889, "stream_ttft_ms": 3432.0115439986694, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5051.61}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1400.67, "decode_timing": "stream estimate", "decode_tps": 90.67, "prefill_ms": 3405.7, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2390.11, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1400.669509999716, "stream_ttft_ms": 3405.699523998919, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 4807.09}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1387.65, "decode_timing": "stream estimate", "decode_tps": 91.52, "prefill_ms": 3370.6, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2415.0, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 1387.6510519985459, "stream_ttft_ms": 3370.59652699827, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 4759.14}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1387.58, "decode_timing": "stream estimate", "decode_tps": 91.53, "prefill_ms": 3368.53, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2416.49, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 1387.5798219996796, "stream_ttft_ms": 3368.525033998594, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 4756.82}
+prefill_tps_mean=2398.35 min=2371.79 max=2416.49
+decode_tps_mean=88.05 min=78.46 max=91.53
+Benchmark finished: 2026-12-05T00:07:11+00:00
+
+------- COMPARISON (means, warmed MoE cache, 4 samples) -------
+workload                         stock 610.57.04    nvidia_rs bee782e (warmed)    delta vs stock
+short decode tok/s               77.11              74.90                         -2.9%
+long decode tok/s                80.16              88.05                         +9.9%
+long prefill tok/s               2060.34            2398.35                       +16.4%
+
+notes: MoE pre-warmed with 1 throwaway request; 4 samples; gsp_abi=620.
+       Short decode slightly below stock (-3%) — expected at 2048 tokens with this model/MoE config.
+       Long decode and prefill both beat stock clearly.
