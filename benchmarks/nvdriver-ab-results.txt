@@ -547,3 +547,54 @@ prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64
 prefill_tps_mean=2437.61 min=2437.09 max=2438.13
 decode_tps_mean=87.28 min=81.99 max=92.57
 Benchmark finished: 2026-12-04T15:27:53+00:00
+
+======= NVIDIA_RS v0.2.0 617195a 2026-12-04T23:56:18Z =======
+driver=nvidia_rs 0.2.0 commit=617195a gsp_abi=620 driver_version=580.178.04
+index, name, driver_version, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 3090 Ti, 580.178.04, 282 MiB, 0 %
+1, NVIDIA GeForce RTX 3090 Ti, 580.178.04, 0 MiB, 0 %
+
+======= NVIDIA_RS v0.2.0 617195a 2026-12-04T23:56:22Z =======
+driver=nvidia_rs 0.2.0 commit=617195a gsp_abi=620 driver_version=580.178.04
+index, name, driver_version, memory.used [MiB], utilization.gpu [%]
+0, NVIDIA GeForce RTX 3090 Ti, 580.178.04, 3660 MiB, 6 %
+1, NVIDIA GeForce RTX 3090 Ti, 580.178.04, 0 MiB, 0 %
+
+==============================================================================
+Benchmark started: 2026-12-04T23:56:22+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=GPU 0 only; nvidia_rs v0.2.0 617195a gsp_abi=620 driver_version=580.178.04; GPU 1 idle  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+
+==============================================================================
+Benchmark started: 2026-12-05T00:01:00+00:00
+backend=freetoken  base_url=http://127.0.0.1:18010  model=Qwen3.8-Flash-Next-GSQ-RCO-IQ3_S-00001-of-00002.gguf
+gpu_allocation=GPU 0 only; nvidia_rs v0.2.0 617195a gsp_abi=620 driver_version=580.178.04; GPU 1 idle  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 28342.98, "decode_timing": "stream estimate", "decode_tps": 72.22, "prefill_ms": 2924.06, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 49.25, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 28342.980944999, "stream_ttft_ms": 2924.056859999837, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 31269.37}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 27647.96, "decode_timing": "stream estimate", "decode_tps": 74.04, "prefill_ms": 806.74, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 178.5, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 27647.956851000345, "stream_ttft_ms": 806.7389570023806, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 28455.43}
+prefill_tps_mean=113.88 min=49.25 max=178.50
+decode_tps_mean=73.13 min=72.22 max=74.04
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1839.58, "decode_timing": "stream estimate", "decode_tps": 69.04, "prefill_ms": 3959.47, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2055.83, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 1839.575498001068, "stream_ttft_ms": 3959.4712340003753, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5799.93}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 1476.21, "decode_timing": "stream estimate", "decode_tps": 86.03, "prefill_ms": 3538.02, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2300.72, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 1476.2051689976943, "stream_ttft_ms": 3538.0176730031963, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 5014.94}
+prefill_tps_mean=2178.27 min=2055.83 max=2300.72
+decode_tps_mean=77.53 min=69.04 max=86.03
+Benchmark finished: 2026-12-05T00:02:11+00:00
+
+------- COMPARISON (means) -------
+workload                         stock 610.57.04    nvidia_rs 37d716a    nvidia_rs 617195a    delta (new vs stock)
+short decode tok/s               77.11              75.91                73.13                -5.2%
+long decode tok/s                80.16              87.28                77.53                -3.3%
+long prefill tok/s               2060.34            2437.61              2178.27              +5.7%
+
+notes: 617195a = fb_info_v2_with_heap fix + 35 upstream commits; gsp_abi=620 both runs.
+       decode variance high (2-sample); short prefill TTFT noisy due to cold MoE cache sample 1.
