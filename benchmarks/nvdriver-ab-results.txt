@@ -689,3 +689,28 @@ prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64
 prefill_tps_mean=2146.06 min=1559.93 max=2388.27
 decode_tps_mean=81.95 min=76.70 max=85.39
 Benchmark finished: 2026-12-05T00:30:49+00:00
+
+==============================================================================
+Benchmark started: 2026-12-06T17:25:22+00:00
+backend=freetoken  base_url=http://127.0.0.1:8000  model=Qwen4-35B-A3B-UD-IQ3_S-00001-of-00002.gguf
+gpu_allocation=GPU 0; nvidia_rs cac00b3 gsp_abi=620; FT dc9f54c steps=2; Qwen4-35B-A3B UD-IQ3_S  request_flags: temp=0.8 top_p=0.95, no prompt-cache reuse.
+host=rog  python=3.12.3
+
+WORKLOAD: moe-cache-tune short prompt / 2048-token generation
+prompt_chars=613 prompt_words=126 prompt_sha256=85545f7c8d5f0d8fc3e50f1f84b24d7ee9ceaac63a3a3401de848e1b2cc9a09f
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 12674.92, "decode_timing": "stream estimate", "decode_tps": 161.5, "prefill_ms": 2945.25, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 48.89, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 12674.91521800548, "stream_ttft_ms": 2945.254173995636, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 15620.82}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 12510.6, "decode_timing": "stream estimate", "decode_tps": 163.62, "prefill_ms": 195.46, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 736.72, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 12510.604994997266, "stream_ttft_ms": 195.46001800335944, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 12706.73}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 12553.05, "decode_timing": "stream estimate", "decode_tps": 163.07, "prefill_ms": 190.88, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 754.38, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 12553.048496993142, "stream_ttft_ms": 190.88404900685418, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 12744.6}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 2048, "decode_ms": 11943.74, "decode_timing": "stream estimate", "decode_tps": 171.39, "prefill_ms": 182.35, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 789.68, "prompt_tokens": 144, "requested_output_tokens": 2048, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 11943.73719199939, "stream_ttft_ms": 182.35202499636216, "usage": {"completion_tokens": 2048, "prompt_tokens": 144, "total_tokens": 2192}}, "wall_ms": 12126.74}
+prefill_tps_mean=582.42 min=48.89 max=789.68
+decode_tps_mean=164.89 min=161.50 max=171.39
+
+WORKLOAD: long prefill / 220 repeated paragraphs / 128-token generation
+prompt_chars=50379 prompt_words=6600 prompt_sha256=07af6e449134d66dcf81c3823ce64bac3799091f8de88547662346032d591164
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 633.58, "decode_timing": "stream estimate", "decode_tps": 200.45, "prefill_ms": 3019.22, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 2696.06, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 1, "seed": 1, "timings": {"stream_decode_span_ms": 633.5821850007051, "stream_ttft_ms": 3019.2202200050815, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 3653.5}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 609.79, "decode_timing": "stream estimate", "decode_tps": 208.27, "prefill_ms": 1239.66, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 6566.29, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 2, "seed": 2, "timings": {"stream_decode_span_ms": 609.7867130010854, "stream_ttft_ms": 1239.664090993756, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 1850.14}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 631.61, "decode_timing": "stream estimate", "decode_tps": 201.07, "prefill_ms": 1121.86, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 7255.8, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 3, "seed": 3, "timings": {"stream_decode_span_ms": 631.606599999941, "stream_ttft_ms": 1121.8611170043005, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 1754.18}
+{"cache_flush": {"status": "ok"}, "completion_tokens": 128, "decode_ms": 626.75, "decode_timing": "stream estimate", "decode_tps": 202.63, "prefill_ms": 1105.97, "prefill_timing": "TTFT estimate (includes queue/API overhead)", "prefill_tps": 7360.07, "prompt_tokens": 8140, "requested_output_tokens": 128, "sample": 4, "seed": 4, "timings": {"stream_decode_span_ms": 626.7538280008011, "stream_ttft_ms": 1105.9676730001229, "usage": {"completion_tokens": 128, "prompt_tokens": 8140, "total_tokens": 8268}}, "wall_ms": 1733.56}
+prefill_tps_mean=5969.56 min=2696.06 max=7360.07
+decode_tps_mean=203.10 min=200.45 max=208.27
+Benchmark finished: 2026-12-06T17:26:24+00:00
