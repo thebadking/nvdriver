@@ -246,7 +246,7 @@ install nvidia_drm /bin/false
 install nvidia_modeset /bin/false
 install nvidia_uvm /bin/false
 alias char-major-195-* nvidia_rs
-options nvidia_rs runtime_engines=1 pci_target=*
+options nvidia_rs runtime_engines=1 pci_target=* driver_version=580.178.04
 EOF
   if [ "$BUILD_BRIDGES" = "1" ]; then
     sudo tee /etc/modules-load.d/nvdriver.conf >/dev/null <<'EOF'
@@ -258,6 +258,19 @@ EOF
     sudo tee /etc/modules-load.d/nvdriver.conf >/dev/null <<'EOF'
 nvidia_rs
 EOF
+  fi
+  # Prefer extracted 580.178.04 libcuda/NVML over host apt 610.x so NVML/smi and
+  # CUDA match GA10x GSP-RM (userspace must be 580.178.04).
+  if [ -d /opt/nvidia-rs-userspace-580/usr/lib/x86_64-linux-gnu ]; then
+    echo '/opt/nvidia-rs-userspace-580/usr/lib/x86_64-linux-gnu' | sudo tee /etc/ld.so.conf.d/00-nvdriver-580.conf >/dev/null
+    sudo ldconfig
+  fi
+  # Prefer 580.178.04 nvidia-smi over host apt 610.x binary (header + NVML match).
+  if [ -x /opt/nvidia-rs-userspace-580/usr/bin/nvidia-smi ]; then
+    if [ ! -e /usr/bin/nvidia-smi.610-nvdriver ]; then
+      sudo dpkg-divert --local --rename --add --divert /usr/bin/nvidia-smi.610-nvdriver /usr/bin/nvidia-smi || true
+    fi
+    sudo install -m 0755 /opt/nvidia-rs-userspace-580/usr/bin/nvidia-smi /usr/bin/nvidia-smi
   fi
 fi
 
