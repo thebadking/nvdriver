@@ -37,7 +37,7 @@ unsafe extern "C" {
     fn nv_rs_rmapi_os_page_dma(gpu_id: u32, token: u64, page_index: u64, dma_out: *mut u64) -> u32;
 }
 
-const MAX_RANGES: usize = 4096;
+const MAX_RANGES: usize = 16384; // was 4096: the external-map table holds one entry per GPU per mapped range; 24K-token training filled it (NV_ERR_NO_MEMORY). Upstream uses 16384 (b295cd58).
 const MAX_CHANNELS: usize = 1024;
 const MAX_MANAGED_BYTES: u64 = 256 * 1024 * 1024;
 const PAGE_4K: u64 = mmu_v2::PAGE_4K;
