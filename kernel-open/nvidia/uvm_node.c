@@ -171,9 +171,14 @@ int nv_rs_uvm_alloc_pt_page_for_dev(void *dev_ptr, u64 *dma_out, void **cpu_out)
     if (!dma_out || !cpu_out)
         return -EINVAL;
     if (dev) {
+        static atomic64_t pt_live = ATOMIC64_INIT(0);
         cpu = dma_alloc_coherent(dev, PAGE_SIZE, &dma, GFP_KERNEL);
-        if (!cpu)
+        if (!cpu) {
+            pr_err_ratelimited("nvidia_rs: DEBUG pt page dma_alloc_coherent FAILED (live pt pages %lld, coherent mask 0x%llx)\n",
+                               (long long)atomic64_read(&pt_live), (unsigned long long)dma_get_mask(dev));
             return -ENOMEM;
+        }
+        atomic64_inc(&pt_live);
         memset(cpu, 0, PAGE_SIZE);
         *dma_out = (u64)dma;
         *cpu_out = cpu;
@@ -379,7 +384,10 @@ void nv_rs_uvm_write32(void *cpu_ptr, u32 offset, u32 val)
 
 void *nv_rs_uvm_kvzalloc(size_t size)
 {
-    return kvzalloc(size, GFP_KERNEL);
+    void *p = kvzalloc(size, GFP_KERNEL);
+    if (!p)
+        pr_err_ratelimited("nvidia_rs: DEBUG kvzalloc(%zu) FAILED\n", size);
+    return p;
 }
 
 void nv_rs_uvm_kvfree(void *ptr)
@@ -518,6 +526,19 @@ static long nv_rs_uvm_ioctl(struct file *file, unsigned int cmd, unsigned long a
         u32 rm_st = 0;
         if (nv_rs_uvm_route_status_offset(cmd, &status_off) == 0 && status_off + 4 <= size)
             memcpy(&rm_st, buf + status_off, sizeof(rm_st));
+        {
+            static long dbg_ranges = 0, dbg_map = 0, dbg_events = 0;
+            if (rc == 0 && rm_st == 0) {
+                if (cmd == 0x49) dbg_ranges++;
+                else if (cmd == 0x22 && dbg_ranges > 0) dbg_ranges--;
+                else if (cmd == 0x21) dbg_map++;
+            }
+            if (cmd == 0x49 || cmd == 0x22 || cmd == 0x21) {
+                if ((++dbg_events % 500) == 0 || rm_st == 0x51)
+                    pr_info("nvidia_rs: DEBUG uvm live external ranges=%ld maps_done=%ld (cmd=0x%x rm_st=0x%x)\n",
+                            dbg_ranges, dbg_map, cmd, rm_st);
+            }
+        }
         if (rc != 0 || rm_st != 0) {
             u64 a0 = 0, a1 = 0;
             if (size >= 8)
