@@ -14,6 +14,11 @@ uvm-bridge: modules
 modeset-bridge: modules
 	$(MAKE) -C $(KERNEL_OUTPUT) M=$(ROOT)/kernel-open/modeset_bridge KBUILD_EXTRA_SYMBOLS=$(ROOT)/kernel-open/Module.symvers modules
 	cd $(ROOT) && python3 tools/check_modeset_symbol_conformance.py
+# Two empty modules carrying the names NVIDIA userspace looks for (kernel-open/marker). Loaded with insmod, never
+# installed under /lib/modules, so that modprobe can not resolve "nvidia" to them.
+markers:
+	$(MAKE) -C $(KERNEL_OUTPUT) M=$(ROOT)/kernel-open/marker/nvidia modules
+	$(MAKE) -C $(KERNEL_OUTPUT) M=$(ROOT)/kernel-open/marker/nvidia_uvm modules
 # Staging is mandatory: this project must never replace the working driver.
 modules_install: modules
 	@stage=$(call nv_rs_shell_quote,$(INSTALL_MOD_PATH)); \

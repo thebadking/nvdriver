@@ -41,7 +41,8 @@ unbind_one() {
 
 case "$MODE" in
     --bind)
-        if [ -d /sys/module/nvidia ]; then
+        # The stock driver registers a PCI driver; the empty marker module of the same name (kernel-open/marker) does not.
+        if [ -d /sys/bus/pci/drivers/nvidia ]; then
             echo "ABORT: stock nvidia.ko is loaded; refusing to overwrite /dev/nvidia*." >&2
             exit 1
         fi

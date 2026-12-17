@@ -122,6 +122,7 @@ install_volta_forever() {
 
 echo "== build =="
 make modules
+make markers
 KO_FILES=(kernel-open/nvidia_rs.ko)
 for opt_ko in kernel-open/nvidia_rs_modeset.ko kernel-open/nvidia_rs_drm.ko kernel-open/nvidia_rs_peermem.ko; do
   [ -f "$opt_ko" ] && KO_FILES+=("$opt_ko")
@@ -148,7 +149,7 @@ if sb_enabled; then
     echo "       Run: sudo mokutil --import $MOK_DER ; reboot ; 'Enroll MOK' in MokManager. Then rerun." >&2
     exit 1
   fi
-  for ko in "${KO_FILES[@]}"; do
+  for ko in "${KO_FILES[@]}" kernel-open/marker/*/*.ko; do
     sudo "$SIGN_FILE" sha256 "$MOK_PRIV" "$MOK_DER" "$ko"
     modinfo -F signer "$ko" | grep -q . || { echo "ABORT: signing $ko failed" >&2; exit 1; }
   done
@@ -277,6 +278,9 @@ EOF
 fi
 
 if [ "$BIND_DEV_NODES" = "1" ] && command -v systemctl >/dev/null 2>&1; then
+  for n in nvidia nvidia_uvm; do
+    sudo install -D -m 0644 "kernel-open/marker/$n/$n.ko" "/usr/local/lib/nvdriver/marker/$KREL/$n.ko"
+  done
   echo "== install boot-time /dev/nvidia* bind-mount service (Docker/CDI compatible) =="
   sudo install -m 0755 tools/bind_dev_nodes.sh /usr/local/sbin/nvdriver-bind-dev-nodes
   sudo tee /etc/systemd/system/nvdriver-devnodes.service >/dev/null <<'EOF'
@@ -290,6 +294,8 @@ Type=oneshot
 RemainAfterExit=yes
 ExecStartPre=/bin/sh -c 'for i in $(seq 1 60); do [ -c /dev/nvidia-rs-rmapi-ctl ] && exit 0; sleep 1; done; exit 1'
 ExecStart=/usr/local/sbin/nvdriver-bind-dev-nodes --bind
+# NVIDIA userspace wants these two names to exist; a stock driver that already holds them is left alone.
+ExecStartPost=/bin/sh -c 'for n in nvidia nvidia_uvm; do [ -d /sys/module/$$n ] || insmod /usr/local/lib/nvdriver/marker/$$(uname -r)/$$n.ko; done'
 ExecStop=/usr/local/sbin/nvdriver-bind-dev-nodes --unbind
 
 [Install]
